@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reveal Deck"
+  short_description: "Create offline keynotes with themes and scene animation"
+  default_prompt: "Use $reveal-deck to turn my content into a portable, animated HTML presentation."

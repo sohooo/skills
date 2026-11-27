@@ -1,0 +1,8 @@
+Open index.html in a modern browser. No internet or installation required.
+Arrow keys / Space: advance. Left / Shift+Space: back. Escape: overview. F: fullscreen.
+For speaker notes: serve this directory with python3 -m http.server 8000 --bind 127.0.0.1
+Then open http://127.0.0.1:8000 and press S; allow the local speaker popup.
+For PDF: open index.html?print-pdf via the local server and print landscape,
+with background graphics enabled and browser headers/footers disabled.
+Reduced motion follows your operating-system preference.
+Edit index.html and deck.css. Keep vendor/ and themes/ beside index.html.

@@ -1,0 +1,43 @@
+@font-face{font-family:JetBrains Mono;src:url('../../vendor/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:JetBrains Mono;src:url('../../vendor/jetbrains-mono/JetBrainsMono-Medium.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:Geist;src:url('../../vendor/geist/Geist-Regular.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:Geist;src:url('../../vendor/geist/Geist-Medium.woff2') format('woff2');font-weight:500;font-display:block}
+:root{--paper:#f1f0e9;--ink:#111216;--blue:#2463eb;--blue-light:#759bff;--muted:#a6a7ad;--rule:#45464e;--mono:'JetBrains Mono',monospace;--sans:Geist,sans-serif;--r-background-color:var(--ink);--r-main-color:var(--paper);--r-main-font:var(--sans);--r-main-font-size:32px;--r-heading-font:var(--mono);--r-heading-color:var(--paper);--r-link-color:var(--blue-light);--r-selection-background-color:var(--blue)}
+body.reveal-viewport{background:var(--ink)}
+.reveal{font-family:var(--sans);color:var(--paper);font-weight:400}
+.reveal .slides{text-align:left}
+.reveal .slides section{height:900px;padding:0;box-sizing:border-box}
+.reveal h1,.reveal h2,.reveal h3,.reveal p,.reveal pre,.reveal figure{margin:0;font-weight:400;line-height:1.1;letter-spacing:-.045em;text-transform:none}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--mono)}
+.reveal h1{font-size:132px}.reveal h2{font-size:76px}.reveal h3{font-size:42px}
+.reveal p{font-size:32px;line-height:1.4;letter-spacing:-.015em}
+.reveal .eyebrow,.reveal .caption{font:400 20px/1.4 var(--mono);letter-spacing:0}
+.reveal .eyebrow{text-transform:uppercase;letter-spacing:.08em}
+.reveal .muted{color:var(--muted)}
+.reveal .accent{color:var(--blue-light)}
+.reveal .positioned{position:absolute;box-sizing:border-box}
+.reveal .rule{height:1px;background:var(--rule)}
+.reveal .node{border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font:400 30px/1.2 var(--mono);letter-spacing:-.035em;box-sizing:border-box}
+.reveal .node.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.reveal .node .node-label{font:400 28px/1.2 var(--mono);letter-spacing:-.02em}
+.reveal .connector{height:1px;background:var(--rule)}
+.reveal .connector:after{content:'';position:absolute;right:0;top:-5px;width:10px;height:10px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg)}
+.reveal .node.detail{display:block;padding:34px 44px;background:#171c2b;border:1px solid var(--blue-light)}
+.reveal pre{box-shadow:none;width:auto;white-space:pre-wrap;tab-size:2;font:400 35px/1.7 var(--mono);letter-spacing:-.025em}
+.reveal pre code{padding:0;background:none;max-height:none;overflow:visible;font:inherit;color:var(--paper)}
+.reveal .code-key{color:var(--blue-light)}
+.reveal .code-string{color:#b1d2bd}
+.reveal .light{color:var(--ink);--muted:#60626b;--rule:#b2b3bb;--blue-light:#245ad3}
+.reveal .light h1,.reveal .light h2,.reveal .light h3{color:var(--ink)}
+.reveal .file-layer{position:absolute;width:570px;height:130px;border:1px solid #8c8e96;background:var(--paper);display:flex;align-items:center;gap:26px;padding:0 38px;box-sizing:border-box;font:400 27px var(--mono)}
+.reveal .file-layer .file-icon{width:28px;height:36px;border:1.5px solid currentColor;display:block;position:relative}
+.reveal .file-layer .file-icon:after{content:'';position:absolute;left:6px;right:6px;top:12px;border-top:1px solid currentColor;box-shadow:0 6px currentColor}
+.reveal .file-layer:first-child{background:var(--blue);color:#fff;border-color:var(--blue)}
+.reveal .controls{color:var(--blue-light);right:24px;bottom:22px}
+.reveal .progress{height:2px;color:var(--blue-light)}
+.reveal .slide-number{font:14px var(--mono);background:none;color:var(--muted);left:25px;right:auto;bottom:25px}
+.reveal a{color:var(--blue-light)}
+.reveal :focus-visible{outline:3px solid var(--blue-light);outline-offset:6px}
+.reveal .fragment.visible{will-change:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.reveal .fragment{opacity:1!important;visibility:visible!important;transform:none!important}.reveal .controls,.reveal .progress,.reveal .slide-number{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

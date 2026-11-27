@@ -1,0 +1,79 @@
+{
+  "packages": [
+    {
+      "name": "reveal.js",
+      "version": "6.0.2",
+      "source": "https://registry.npmjs.org/reveal.js/-/reveal.js-6.0.2.tgz",
+      "license": "MIT",
+      "archive_sha256": "2f0c20bfb02447a198a1ebe8a8c097a5437d035caa38f2820bf4ba887a3eac91",
+      "files": [
+        "reveal/reveal.js",
+        "reveal/reveal.css",
+        "reveal/reset.css",
+        "reveal/notes.js",
+        "reveal/LICENSE"
+      ]
+    },
+    {
+      "name": "geist",
+      "version": "1.9.2",
+      "source": "https://registry.npmjs.org/geist/-/geist-1.9.2.tgz",
+      "license": "OFL-1.1",
+      "archive_sha256": "febc71ab4c9c06b9085f5e8be83847d91510dbef89b57fe8d45fce911a6ac271",
+      "files": [
+        "geist/Geist-Regular.woff2",
+        "geist/Geist-Medium.woff2",
+        "geist/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "marked (bundled license)",
+      "version": "17.0.5",
+      "source": "https://registry.npmjs.org/marked/-/marked-17.0.5.tgz",
+      "license": "MIT",
+      "archive_sha256": "1aebca0400d160cb1bedca2e271daad0e324503b7e0d0b4b23781ca3293bacce",
+      "files": [
+        "reveal/licenses/marked.txt"
+      ]
+    },
+    {
+      "name": "fitty (bundled license)",
+      "version": "2.4.2",
+      "source": "https://registry.npmjs.org/fitty/-/fitty-2.4.2.tgz",
+      "license": "MIT",
+      "archive_sha256": "d5b57f6687fc924cd6fb385d52b3604190d542dd21e2f2e1aca32cd01c4fd486",
+      "files": [
+        "reveal/licenses/fitty.txt"
+      ]
+    },
+    {
+      "name": "JetBrains Mono",
+      "version": "2.304",
+      "source": "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip",
+      "license": "OFL-1.1",
+      "archive_sha256": "6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf",
+      "files": [
+        "jetbrains-mono/JetBrainsMono-Regular.woff2",
+        "jetbrains-mono/JetBrainsMono-Medium.woff2",
+        "jetbrains-mono/OFL.txt",
+        "jetbrains-mono/AUTHORS.txt"
+      ]
+    }
+  ],
+  "sha256": {
+    "geist/Geist-Medium.woff2": "5f0af5c55a6853b550e5b70bac054fb70aca977a1d7a3195f5c6953b6b19d553",
+    "geist/Geist-Regular.woff2": "9b2554b1bab7a16b7e592f24a2928776ee337c1038739f6d09be95e16afcd5aa",
+    "geist/LICENSE.txt": "930853ee1daa68554d9e35c8a9175affb74f699fad9a5da6ee5ebe76379d9137",
+    "jetbrains-mono/AUTHORS.txt": "33f99c94ef0a0909d7584a5d4bde1fb9b1630daa620f5a788c28c43327e79412",
+    "jetbrains-mono/JetBrainsMono-Medium.woff2": "086c48dfbea9ddaff1320f7e09399b8e2924e88ce67453721255db3bdbb5a353",
+    "jetbrains-mono/JetBrainsMono-Regular.woff2": "a9cb1cd82332b23a47e3a1239d25d13c86d16c4220695e34b243effa999f45f2",
+    "jetbrains-mono/OFL.txt": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad",
+    "reveal/LICENSE": "b2883e4b610bfa1b4d8fff84c4d4b825cc7d553cbd9fec4777c04068a2859dc0",
+    "reveal/licenses/fitty.txt": "53e4fe18b1542d7c8193cc5a733624aa77b09542730e447736dd6ea8ac0e5c66",
+    "reveal/licenses/marked.txt": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c",
+    "reveal/notes.js": "447c42f365876e41853de81453d0c53c580c5b2099132e8f61200de4a0ba2af3",
+    "reveal/reset.css": "39413c3490fdcf826427c26ff4c1ee59ea961a0aa8507c18454e0c6dc96c12d8",
+    "reveal/reveal.css": "615ee850cbbb98a0f688b60ed37b21819a3f54c9f3e6f20e33e63693ab74a0c0",
+    "reveal/reveal.js": "aa1bbbf2617b23a623b23612cb3c5bdb63de512e652bf20fcfa832b045d37844"
+  }
+}
