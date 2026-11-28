@@ -3,10 +3,18 @@
   const modal = document.querySelector('dialog');
   const content = modal.querySelector('.detail-layout');
   const closeButton = modal.querySelector('.close-detail');
+  const moreButton = modal.querySelector('.more-details');
+  const endLabel = modal.querySelector('.details-end');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const reduced = () => preference.matches || document.body.dataset.motion === 'off';
   let trigger = null, closing = false, animations = [], previousOverflow = '';
   const stopAnimations = () => { animations.forEach(animation => animation.cancel()); animations = []; };
+  function updateScrollHint() {
+    const more = content.scrollHeight - content.clientHeight - content.scrollTop > 2;
+    moreButton.hidden = !more;
+    endLabel.hidden = more;
+    if (!more && document.activeElement === moreButton) closeButton.focus({preventScroll:true});
+  }
   function origin() {
     const from = trigger.getBoundingClientRect(), to = modal.getBoundingClientRect();
     return `translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`;
@@ -23,6 +31,10 @@
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     modal.showModal();
+    content.scrollTop = 0;
+    content.scrollLeft = 0;
+    updateScrollHint();
+    requestAnimationFrame(updateScrollHint);
     closeButton.focus({preventScroll:true});
     if (!reduced() && modal.animate) {
       animations.push(modal.animate([{transform:origin(),opacity:.35},{transform:'none',opacity:1}],{duration:540,easing:'cubic-bezier(.16,1,.3,1)'}));
@@ -49,8 +61,11 @@
   }
   document.querySelectorAll('.detail-trigger').forEach(button => button.addEventListener('click', () => open(button)));
   closeButton.addEventListener('click',close);
+  content.addEventListener('scroll',updateScrollHint,{passive:true});
+  moreButton.addEventListener('click',()=>content.scrollBy({top:content.clientHeight*.75,behavior:reduced()?'instant':'smooth'}));
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateScrollHint).observe(content);
   modal.addEventListener('cancel', event => {event.preventDefault();close();});
   modal.addEventListener('click',event => {if(event.target===modal)close();});
   preference.addEventListener('change',()=>{if(reduced())animations.forEach(animation=>animation.finish());});
-  window.addEventListener('resize',()=>animations.forEach(animation=>animation.finish()));
+  window.addEventListener('resize',()=>{animations.forEach(animation=>animation.finish());updateScrollHint();});
 })();

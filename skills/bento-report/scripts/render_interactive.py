@@ -62,7 +62,9 @@ def render_html(data,theme,svg):
         refs=list(dict.fromkeys(c['sources']+d.get('sources',[])))
         sources='<br>'.join(escape(source_map[s]['label']+' · '+source_map[s].get('locator','')) for s in refs)
         copy_html=f'<div class="detail-copy"><p class="detail-kicker">{escape(data["period"])} / Further detail</p><h2 id="detail-heading-{id}">{escape(d.get("title",c["title"]))}</h2><div class="detail-body">{escape(d["body"])}</div><div class="detail-items">{rows}</div><div class="detail-sources">Sources<br>{sources}</div></div>'
-        templates.append(f'<template id="detail-{id}" data-wide="{str(cw/ch>2).lower()}"><div class="detail-preview">'+ET.tostring(preview,encoding='unicode')+'</div>'+copy_html+'</template>')
+        preview_attrs=' tabindex="0" role="region" aria-label="Scrollable diagram preview"' if cw/ch>2 else ''
+        preview_hint='<p class="diagram-hint">Scroll diagram sideways ↔</p>' if cw/ch>2 else ''
+        templates.append(f'<template id="detail-{id}" data-wide="{str(cw/ch>2).lower()}"><div class="detail-preview"{preview_attrs}>'+preview_hint+ET.tostring(preview,encoding='unicode')+'</div>'+copy_html+'</template>')
         appendices.append('<section class="detail-record">'+copy_html.replace('id="detail-heading-'+id+'"','id="print-heading-'+id+'"')+'</section>')
     css=(ROOT/'assets/interactive/viewer.css').read_text();js=(ROOT/'assets/interactive/viewer.js').read_text()
     return f'''<!doctype html>
@@ -70,6 +72,6 @@ def render_html(data,theme,svg):
 <body style="{escape(tokens(t),quote=True)}" data-motion="{escape(data.get('motion','subtle'),quote=True)}">
 <main><div class="viewer-help">Select a tile marked “View details” to explore. Press Escape to return.</div><div class="report">{ET.tostring(root,encoding='unicode')}{''.join(buttons)}</div>{''.join(appendices)}</main>
 {''.join(templates)}
-<dialog aria-modal="true"><button class="close-detail" aria-label="Close details" autofocus>×</button><div class="detail-layout"></div></dialog>
+<dialog aria-modal="true"><button class="close-detail" aria-label="Close details" autofocus>×</button><div class="detail-layout"></div><div class="detail-footer"><button class="more-details" type="button">More details ↓</button><span class="details-end" hidden>All details shown</span></div></dialog>
 <noscript><style>.detail-record{{display:block;padding:24px}}.detail-trigger,.viewer-help{{display:none}}</style><p>Interactive zoom needs JavaScript. All details are included below the report.</p></noscript>
 <script>{js}</script></body></html>'''

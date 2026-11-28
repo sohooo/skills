@@ -13,3 +13,20 @@ body[data-motion="off"] dialog::backdrop{animation:none!important}
 .detail-layout.wide{display:block}.wide .detail-preview{padding:40px 48px 20px}.wide .detail-copy{padding:24px 48px 40px}.wide .detail-preview svg{max-height:480px}.wide .detail-items{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 @media(max-width:700px){.wide .detail-preview,.wide .detail-copy{padding:24px}.wide .detail-items{display:grid;grid-template-columns:1fr}}
 @media print{body{overflow:visible!important}}
+
+/* Long detail panels retain a visible, stable navigation footer. */
+.close-detail{width:44px;height:44px}
+.detail-layout{max-height:calc(88dvh - 44px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+.detail-footer{height:44px;display:flex;justify-content:center;align-items:center;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.more-details{height:44px;min-width:144px;padding:0 20px;background:none;border:0;color:var(--ink);cursor:pointer;font-size:12px}
+.more-details:hover{text-decoration:underline;text-underline-offset:4px}
+.more-details:focus-visible{outline:2px solid var(--accent);outline-offset:-5px;border-radius:8px}
+@media(max-width:700px){.detail-layout{max-height:calc(90dvh - 44px)}.close-detail{right:12px;top:12px}}
+
+.diagram-hint{display:none}
+.detail-preview:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+@media(max-width:700px){
+  .wide .detail-preview{display:block;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--muted) transparent}
+  .wide .detail-preview svg{width:900px;max-width:none;max-height:none}
+  .diagram-hint{display:block;position:sticky;left:0;margin:0 0 14px;font-size:11px;color:var(--muted)}
+}

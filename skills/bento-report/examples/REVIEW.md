@@ -33,3 +33,10 @@ All four browser renders loaded their embedded fonts. Browser-measured text widt
 The optional HTML viewer was reviewed in Orchard and Signal using `interactive-report.json`. Browser checks confirmed mouse and Enter activation, a nonidentity transform during opening, Escape and backdrop dismissal, restored focus and scroll locking, and the full-width layout for wide workflow tiles. No console warnings or errors appeared in the reviewed interaction. Screenshots show the adoption and workflow detail states.
 
 All 36 Python collection tests pass, including five detail-view tests for self-contained output, isolated SVG IDs, escaped user text, static SVG separation, source validation, static-mode flags and overwrite protection. The skill validator and JavaScript syntax check pass. Reduced-motion, no-JavaScript fallback and print rules were inspected in source; OS preference changes, physical printing, mobile viewport behavior and direct file opening were not separately exercised in this revision.
+
+
+## Detail-view responsive refinement (2026-11-28)
+
+Browser checks at 390 × 844 exposed a retained-scroll-position bug between tiles. The viewer now resets both scroll axes on each open; replaying the scenario verified a zero scroll offset. The close button measures 44 px. The new footer scrolls to the remaining content and changes to an end-of-details state. At 320 × 740, the wide Signal workflow preview supports keyboard horizontal scrolling without creating horizontal overflow in the surrounding detail panel. The browser viewport was restored to its original size after testing, and desktop screenshots were refreshed. `interactive-mobile-preview.jpg` records the narrow Orchard view.
+
+All 36 Python tests and the new dependency-free JavaScript viewer regression checks pass. The runtime checks cover reduced/static motion paths without an OS preference change. Actual no-JavaScript browsing, physical printing and assistive-technology sessions remain untested.
