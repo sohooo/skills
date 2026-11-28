@@ -11,6 +11,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import report_visuals
+from render_interactive import validate_details, render_html
 
 SKILL = Path(__file__).resolve().parents[1]
 NS = 'http://www.w3.org/2000/svg'
@@ -39,6 +40,7 @@ def validate(data):
         if isinstance(value, list):
             for item in value: check_strings(item)
     check_strings(data)
+    validate_details(data)
     for key in ('title', 'period', 'summary'):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError(f'{key} must be nonempty text')
@@ -390,12 +392,16 @@ def main():
     parser.add_argument('input',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--theme',default='orchard')
+    parser.add_argument('--interactive',action='store_true',help='Write an offline HTML viewer with clickable detail zoom')
     parser.add_argument('--static',action='store_true',help='Disable decorative animation')
     args=parser.parse_args()
     try:
         data=json.loads(args.input.read_text())
         if args.static: data['motion']='off'
         svg=render(data,args.theme)
+        if args.interactive:
+            if args.output.suffix.lower() not in ('.html','.htm'): raise ValueError('Interactive output must use .html or .htm')
+            svg=render_html(data,args.theme,svg)
         args.output.parent.mkdir(parents=True,exist_ok=True)
         with args.output.open('x',encoding='utf-8') as target: target.write(svg+'\n')
     except (ValueError,KeyError,TypeError,OSError) as error:

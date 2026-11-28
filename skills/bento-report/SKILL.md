@@ -29,9 +29,13 @@ Use `--static` (or `"motion": "off"` in the JSON) for a motion-free SVG. Decorat
 
 The renderer refuses to overwrite files. It validates grid overlap, source references, table shape, dates and task counts. It wraps text conservatively and rejects vertical overflow. Browser review is still required for exact glyph metrics and target-viewer compatibility.
 
+## Interactive details
+
+For clickable fields that expand smoothly into additional context, read [interactive-details.md](references/interactive-details.md). Add a `details` object to selected cards and render with `--interactive` to a self-contained `.html` file. The viewer adds visible expand indicators, keyboard controls, focus restoration and reduced-motion support. Keep the primary finding and essential caveats visible in the base report.
+
 ## Output constraints
 
-- Use SVG-native rectangles, lines, paths and editable text. No screenshot of a report, HTML `foreignObject`, external images/fonts, JavaScript or network dependencies.
+- Use SVG-native rectangles, lines, paths and editable text. No screenshot of a report, HTML `foreignObject`, external images/fonts or network dependencies. Standalone SVGs contain no JavaScript; the optional HTML detail viewer embeds its local interaction script.
 - Fonts are embedded as WOFF2 data URLs. Modern browsers support this; some illustration, email and office applications substitute fonts. Inspect the intended target. Keep the original text SVG; supply a PNG preview or an explicitly requested outlined variant if another tool is available. Do not claim universal font compatibility.
 - SVG metadata contains the curated report JSON, source labels/locators, and embedded font license. Use appropriate source descriptions; do not put credentials, private URLs or unnecessary filesystem paths into metadata. Do not embed entire source documents.
 - Use status words as well as colors. Show progress only from meaningful counts with a stated denominator. Percentage changes require a baseline and comparable periods; absent data means unknown, not zero.

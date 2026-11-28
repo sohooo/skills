@@ -61,3 +61,7 @@ Spacing is ordinal, not proportional to elapsed time. No milestone is silently d
 See [the wide timeline example](../examples/timeline.json), rendered in both themes as `timeline-orchard.svg` and `timeline-signal.svg`.
 
 Timeline tracks extend before the earliest milestone with a transparent fading tail and beyond the final milestone with an arrowhead. This applies to both vertical and horizontal layouts; the arrow indicates chronological direction, not a forecast.
+
+## Optional detail content
+
+Any card may include a `details` object for click-to-expand context in the optional HTML viewer. See [interactive-details.md](interactive-details.md) for its schema, rendering flag and accessibility behavior. Plain SVG output remains static and has no clickable indicator.

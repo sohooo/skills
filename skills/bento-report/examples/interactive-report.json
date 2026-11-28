@@ -1,0 +1,239 @@
+{
+  "title": "The story behind the numbers",
+  "period": "November 2026",
+  "summary": "Explore adoption, delivery and the review workflow. Select a tile marked View details.",
+  "edition": "Product & engineering",
+  "demo": true,
+  "motion": "subtle",
+  "footer": "Fictional data for design review. Counts and outcomes are illustrative.",
+  "sources": [
+    {
+      "id": "fixture",
+      "label": "Fictional reporting fixture",
+      "locator": "All values are authored demo data, not company results"
+    }
+  ],
+  "cards": [
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "The month in four signals",
+      "grid": [
+        0,
+        0,
+        12,
+        2
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "DELIVERED",
+          "value": "27 updates",
+          "detail": "24 committed + 3 unplanned"
+        },
+        {
+          "label": "IMPROVED",
+          "value": "+9 pp",
+          "detail": "Adoption reached 84%"
+        },
+        {
+          "label": "AT RISK",
+          "value": "Export",
+          "detail": "Retention review pending"
+        },
+        {
+          "label": "DECISION",
+          "value": "Dec 05",
+          "detail": "Approve retention policy"
+        }
+      ]
+    },
+    {
+      "id": "adoption",
+      "type": "trend",
+      "title": "Adoption is building",
+      "grid": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "current": 84,
+      "previous": 75,
+      "previous_period": "October",
+      "unit": "%",
+      "delta_unit": "pp",
+      "direction": "up",
+      "domain": [
+        0,
+        100
+      ],
+      "series": [
+        {
+          "date": "2026-06-01",
+          "value": 51
+        },
+        {
+          "date": "2026-07-01",
+          "value": 58
+        },
+        {
+          "date": "2026-08-01",
+          "value": 63
+        },
+        {
+          "date": "2026-09-01",
+          "value": null
+        },
+        {
+          "date": "2026-10-01",
+          "value": 75
+        },
+        {
+          "date": "2026-11-01",
+          "value": 84
+        }
+      ],
+      "details": {
+        "title": "What is driving adoption?",
+        "body": "The November pilot reached 21 of 25 teams. The increase is encouraging, but this is a small pilot cohort rather than a company-wide adoption measure.\nSeptember telemetry is missing, so the chart leaves an honest gap.",
+        "items": [
+          {
+            "label": "November active teams",
+            "value": "21 / 25",
+            "text": "84% of pilot teams were active during the measurement window."
+          },
+          {
+            "label": "October comparison",
+            "value": "+9 percentage points",
+            "text": "October was 75%. This is an absolute percentage-point change, not a 9% relative increase."
+          },
+          {
+            "label": "Next investigation",
+            "text": "Compare repeat usage by team and interview the four inactive teams before expanding rollout."
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "type": "delivery",
+      "title": "Commitments and carryover",
+      "grid": [
+        6,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "planned": 30,
+      "delivered": 24,
+      "unplanned": 3,
+      "unit": "updates",
+      "details": {
+        "title": "A closer look at delivery",
+        "body": "Separate the original commitment from work added during the month. A single shipped count would hide the carryover.",
+        "items": [
+          {
+            "label": "Original commitment",
+            "value": "30 updates",
+            "text": "The agreed scope at the beginning of November."
+          },
+          {
+            "label": "Completed commitments",
+            "value": "24 of 30",
+            "text": "Six updates carry into the next period. Three additional unplanned updates were also completed."
+          },
+          {
+            "label": "Total delivered",
+            "value": "27 updates",
+            "text": "24 committed + 3 unplanned. The unplanned work is not counted twice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "health",
+      "type": "health",
+      "title": "Completion is not delivery health",
+      "grid": [
+        0,
+        6,
+        12,
+        3
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "Workspace",
+          "schedule": "on-track",
+          "scope": "on-track",
+          "quality": "on-track",
+          "owner": "Product",
+          "milestone": "Dec 08 \u00b7 team rollout"
+        },
+        {
+          "label": "Export",
+          "schedule": "at-risk",
+          "scope": "on-track",
+          "quality": "unknown",
+          "owner": "Platform",
+          "milestone": "Dec 05 \u00b7 retention decision"
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "workflow",
+      "title": "A shorter path to release",
+      "grid": [
+        0,
+        9,
+        12,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "before": [
+        "Draft",
+        "Email review",
+        "Manual handoff",
+        "Publish"
+      ],
+      "after": [
+        "Draft",
+        "Shared review",
+        "Publish"
+      ],
+      "outcome": "Ownership and context stay with the work.",
+      "details": {
+        "title": "From handoffs to shared context",
+        "body": "Review happens in the same workspace as the draft. Feedback, decisions and ownership remain attached to the work, instead of moving through separate email threads.",
+        "items": [
+          {
+            "label": "What changed",
+            "text": "The separate email review and manual handoff are replaced by one shared review stage."
+          },
+          {
+            "label": "What stayed",
+            "text": "Drafting and publishing remain explicit steps, with their existing owners."
+          },
+          {
+            "label": "What to measure next",
+            "text": "Measure median review time and reopened feedback before claiming a numeric time saving."
+          }
+        ]
+      }
+    }
+  ]
+}
