@@ -26,6 +26,8 @@ Keep `summary` to one line at report width. Dates used in timelines are ISO `YYY
 
 ## Component catalog
 
+For trends, target bars, comparisons, health matrices, delivery, roadmaps, risks, scorecards, summary strips, workflow illustrations, heatmaps and waterfalls, see [report-visuals.md](report-visuals.md). Choose the visual after analyzing data availability with [report-planning.md](report-planning.md).
+
 | Type | Data fields | Useful default span | Purpose |
 | --- | --- | --- | --- |
 | `hero` | `body`, `stats: [{value, label}]` (1–4) | 8 × 3 | Overall stats and the month's central result |

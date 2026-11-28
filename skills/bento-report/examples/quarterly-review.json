@@ -1,0 +1,243 @@
+{
+  "title": "Outcomes before output",
+  "period": "Q4 2026",
+  "summary": "Adoption improved; reliability met target. Next quarter focuses on rollout and retention.",
+  "edition": "Product & engineering",
+  "demo": true,
+  "motion": "off",
+  "footer": "Fictional data for design review. Counts and outcomes are illustrative.",
+  "sources": [
+    {
+      "id": "fixture",
+      "label": "Fictional reporting fixture",
+      "locator": "All values are authored demo data, not company results"
+    }
+  ],
+  "cards": [
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "Quarterly executive view",
+      "grid": [
+        0,
+        0,
+        12,
+        2
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "ADOPTION",
+          "value": "84%",
+          "detail": "Target 90%"
+        },
+        {
+          "label": "RELIABILITY",
+          "value": "99.95%",
+          "detail": "Target 99.9%"
+        },
+        {
+          "label": "CYCLE TIME",
+          "value": "6 days",
+          "detail": "Down from 10 days"
+        },
+        {
+          "label": "NEXT",
+          "value": "Rollout",
+          "detail": "Sequence around export"
+        }
+      ]
+    },
+    {
+      "id": "target",
+      "type": "target",
+      "title": "Adoption against plan",
+      "grid": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "unit": "%",
+      "actual": 84,
+      "target": 90,
+      "baseline": 51,
+      "expected": 80,
+      "as_of": "2026-12-31",
+      "direction": "up",
+      "domain": [
+        0,
+        100
+      ]
+    },
+    {
+      "id": "change",
+      "type": "comparison",
+      "title": "A faster review cycle",
+      "grid": [
+        6,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "unit": "days",
+      "before": 10,
+      "after": 6,
+      "before_label": "Before",
+      "after_label": "After",
+      "before_period": "Q3 2026 median",
+      "after_period": "Q4 2026 median"
+    },
+    {
+      "id": "outcomes",
+      "type": "scorecard",
+      "title": "Two outcomes, measured separately",
+      "grid": [
+        0,
+        6,
+        6,
+        6
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "Reliability",
+          "unit": "%",
+          "actual": 99.95,
+          "target": 99.9,
+          "baseline": 99.8,
+          "direction": "up",
+          "domain": [
+            99.5,
+            100
+          ]
+        },
+        {
+          "label": "Median review time",
+          "unit": "days",
+          "actual": 6,
+          "target": 5,
+          "baseline": 10,
+          "direction": "down",
+          "domain": [
+            0,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backlog",
+      "type": "waterfall",
+      "title": "Why the backlog changed",
+      "grid": [
+        6,
+        6,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "unit": "issues",
+      "start": 40,
+      "end": 36,
+      "start_label": "Start",
+      "end_label": "End",
+      "changes": [
+        {
+          "label": "New",
+          "value": 18
+        },
+        {
+          "label": "Resolved",
+          "value": -27
+        },
+        {
+          "label": "Reopened",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "type": "roadmap",
+      "title": "Next quarter, in calendar time",
+      "grid": [
+        0,
+        12,
+        12,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "start": "2027-01-01",
+      "end": "2027-03-31",
+      "as_of": "2027-01-15",
+      "items": [
+        {
+          "label": "Team rollout",
+          "start": "2027-01-01",
+          "end": "2027-02-15",
+          "milestones": [
+            {
+              "date": "2027-01-22",
+              "label": "Pilot"
+            }
+          ]
+        },
+        {
+          "label": "Export",
+          "start": "2027-01-20",
+          "end": "2027-03-12",
+          "milestones": [
+            {
+              "date": "2027-02-18",
+              "label": "Review"
+            }
+          ]
+        },
+        {
+          "label": "Retention study",
+          "start": "2027-02-01",
+          "end": "2027-03-31",
+          "milestones": [
+            {
+              "date": "2027-03-19",
+              "label": "Readout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pending",
+      "type": "metric",
+      "title": "Decisions pending",
+      "grid": [
+        6,
+        10,
+        6,
+        2
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "variant": "compact",
+      "value": "2",
+      "label": "leadership decisions",
+      "context": "Retention policy and rollout ownership"
+    }
+  ]
+}

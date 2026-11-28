@@ -10,10 +10,12 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+import report_visuals
+
 SKILL = Path(__file__).resolve().parents[1]
 NS = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', NS)
-TYPES = {'hero', 'metric', 'timeline', 'tasks', 'table', 'projects', 'feature', 'callout'}
+TYPES = {'hero', 'metric', 'timeline', 'tasks', 'table', 'projects', 'feature', 'callout'} | report_visuals.TYPES
 STATUSES = {'done': 'Done', 'active': 'In progress', 'blocked': 'Blocked', 'planned': 'Planned'}
 
 
@@ -93,6 +95,15 @@ def validate(data):
                 raise ValueError('Table widths must match columns')
         if c['type'] == 'hero' and not 1 <= len(c['stats']) <= 4:
             raise ValueError('Hero requires 1–4 stats')
+        report_visuals.validate(c)
+        if c.get('variant','standard') != 'standard' and c['type'] not in ('metric','trend'):
+            raise ValueError('Compact/expanded variants are supported on metric and trend')
+        if c['type']=='projects':
+            for item in c['items']:
+                if 'previous_done' in item:
+                    if type(item['previous_done']) is not int or not 0<=item['previous_done']<=item['total']:
+                        raise ValueError('previous_done must be within the same task total')
+                    report_visuals.required_text(item,'previous_period')
         if c.get('tone', 'normal') not in ('normal', 'accent'):
             raise ValueError('tone must be normal or accent')
 
@@ -161,9 +172,12 @@ def draw_card(p, c):
     w, h = p.width, p.height
     label = c.get('eyebrow', c['type']).upper()
     p.text(28, 24, label, 13, w-56, 'muted', 1, 1)
-    y = p.text(28, 51, c['title'], 32 if c['type'] in ('hero','feature') else 28, w-56, lines=2, tracking=p.t['heading_tracking']) + 18
+    compact=c.get('variant')=='compact'
+    y = p.text(28, 42 if compact else 51, c['title'], 22 if compact else 32 if c['type'] in ('hero','feature') else 28, w-56, lines=2, tracking=p.t['heading_tracking']) + 18
     kind = c['type']
-    if kind == 'hero':
+    if kind in report_visuals.TYPES:
+        report_visuals.draw(p,c,y)
+    elif kind == 'hero':
         y = p.text(28, y, c.get('body',''), 20, w-56, 'muted', 2) + 26
         gap = 24
         col = (w-56-gap*(len(c['stats'])-1))/len(c['stats'])
@@ -175,14 +189,14 @@ def draw_card(p, c):
             p.text(x,y,stat['value'],size,col,'accent',1,-1.6)
             p.text(x,y+97,stat['label'],16,col,'muted',2)
     elif kind == 'metric':
-        y += 14
-        size = min(112, (w-56)/(max(len(str(c['value'])),1)*.64))
+        y += 0 if compact else 14
+        size = min({'compact':48,'standard':112,'expanded':144}[c.get('variant','standard')], (w-56)/(max(len(str(c['value'])),1)*.64))
         if size < 36:
             raise ValueError('Metric value is too long')
-        y = p.text(28,y,c['value'],size,w-56,'accent',1,-3)+10
-        y = p.text(28,y,c['label'],20,w-56,'ink',2)+14
+        y = p.text(28,y,c['value'],size,w-56,'accent',1,-3)+(6 if compact else 10)
+        y = p.text(28,y,c['label'],16 if compact else 20,w-56,'ink',2)+(6 if compact else 14)
         if c.get('context'):
-            p.text(28,y,c['context'],16,w-56,'muted',3)
+            p.text(28,y,c['context'],13 if compact else 16,w-56,'muted',3)
     elif kind == 'timeline':
         items = sorted(c['items'], key=lambda item:item['date'])
         track=el(p.group,'g',aria_hidden='true',**{'class':'timeline-track'})
@@ -200,7 +214,7 @@ def draw_card(p, c):
                 el(marker,'circle',cx=x+12,cy=cy,r=4,fill=p.t['accent'])
                 if i==len(items)-1:
                     el(marker,'circle',cx=x+12,cy=cy,r=19,fill='none',stroke=p.t['accent'],opacity='.25')
-                end=p.text(x,cy+30,item['label'],22,stride-24,lines=3)
+                end=p.text(x,cy+30,('NEW · ' if item.get('new') else '')+item['label'],22,stride-24,lines=3)
                 if item.get('detail'):
                     p.text(x,end+9,item['detail'],15,stride-24,'muted',3)
         else:
@@ -218,7 +232,7 @@ def draw_card(p, c):
                 el(marker,'circle',cx=111,cy=cy,r=3,fill=p.t['accent'])
                 if i==len(items)-1:
                     el(marker,'circle',cx=111,cy=cy,r=14,fill='none',stroke=p.t['accent'],opacity='.25')
-                end=p.text(139,y+2,item['label'],18,w-167,lines=3)
+                end=p.text(139,y+2,('NEW · ' if item.get('new') else '')+item['label'],18,w-167,lines=3)
                 if item.get('detail'):
                     end=p.text(139,end+4,item['detail'],13,w-167,'muted',2)
                 y=max(y+62,end+18)
@@ -247,6 +261,10 @@ def draw_card(p, c):
             p.rect(28,end+10,w-56,4,'line',2)
             p.rect(28,end+10,(w-56)*item['done']/item['total'],4,p.status(item['status']),2)
             p.bottom=max(p.bottom,end+14)
+            if 'previous_done' in item:
+                xx=28+(w-56)*item['previous_done']/item['total']
+                el(p.group,'line',x1=xx,y1=end+4,x2=xx,y2=end+20,stroke=p.t['ink'],stroke_width=2)
+                end=p.text(28,end+23,f"Marker: {item['previous_done']}/{item['total']} at {item['previous_period']}",12,w-56,'muted',2)
             y=end+35
     elif kind == 'table':
         weights = c.get('widths',[1]*len(c['columns']))

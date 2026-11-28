@@ -1,0 +1,345 @@
+{
+  "title": "Progress, with context",
+  "period": "November 2026",
+  "summary": "More teams adopted the product. Most commitments shipped; export remains the key decision.",
+  "edition": "Product & engineering",
+  "demo": true,
+  "motion": "off",
+  "footer": "Fictional data for design review. Counts and outcomes are illustrative.",
+  "sources": [
+    {
+      "id": "fixture",
+      "label": "Fictional reporting fixture",
+      "locator": "All values are authored demo data, not company results"
+    }
+  ],
+  "cards": [
+    {
+      "id": "summary",
+      "type": "summary",
+      "title": "The month in four signals",
+      "grid": [
+        0,
+        0,
+        12,
+        2
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "DELIVERED",
+          "value": "27 updates",
+          "detail": "24 committed + 3 unplanned"
+        },
+        {
+          "label": "IMPROVED",
+          "value": "+9 pp",
+          "detail": "Adoption reached 84%"
+        },
+        {
+          "label": "AT RISK",
+          "value": "Export",
+          "detail": "Retention review pending"
+        },
+        {
+          "label": "DECISION",
+          "value": "Dec 05",
+          "detail": "Approve retention policy"
+        }
+      ]
+    },
+    {
+      "id": "adoption",
+      "type": "trend",
+      "title": "Adoption is building",
+      "grid": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "current": 84,
+      "previous": 75,
+      "previous_period": "October",
+      "unit": "%",
+      "delta_unit": "pp",
+      "direction": "up",
+      "domain": [
+        0,
+        100
+      ],
+      "series": [
+        {
+          "date": "2026-06-01",
+          "value": 51
+        },
+        {
+          "date": "2026-07-01",
+          "value": 58
+        },
+        {
+          "date": "2026-08-01",
+          "value": 63
+        },
+        {
+          "date": "2026-09-01",
+          "value": null
+        },
+        {
+          "date": "2026-10-01",
+          "value": 75
+        },
+        {
+          "date": "2026-11-01",
+          "value": 84
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "type": "delivery",
+      "title": "Commitments and carryover",
+      "grid": [
+        6,
+        2,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "planned": 30,
+      "delivered": 24,
+      "unplanned": 3,
+      "unit": "updates"
+    },
+    {
+      "id": "health",
+      "type": "health",
+      "title": "Completion is not delivery health",
+      "grid": [
+        0,
+        6,
+        12,
+        3
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "Workspace",
+          "schedule": "on-track",
+          "scope": "on-track",
+          "quality": "on-track",
+          "owner": "Product",
+          "milestone": "Dec 08 \u00b7 team rollout"
+        },
+        {
+          "label": "Export",
+          "schedule": "at-risk",
+          "scope": "on-track",
+          "quality": "unknown",
+          "owner": "Platform",
+          "milestone": "Dec 05 \u00b7 retention decision"
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "workflow",
+      "title": "A shorter path to release",
+      "grid": [
+        0,
+        9,
+        8,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "before": [
+        "Draft",
+        "Email review",
+        "Manual handoff",
+        "Publish"
+      ],
+      "after": [
+        "Draft",
+        "Shared review",
+        "Publish"
+      ],
+      "outcome": "Ownership and context stay with the work."
+    },
+    {
+      "id": "projects",
+      "type": "projects",
+      "title": "Progress since October",
+      "grid": [
+        8,
+        9,
+        4,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "label": "Workspace",
+          "status": "active",
+          "done": 18,
+          "total": 24,
+          "previous_done": 12,
+          "previous_period": "Oct 31"
+        },
+        {
+          "label": "Export",
+          "status": "blocked",
+          "done": 8,
+          "total": 14,
+          "previous_done": 6,
+          "previous_period": "Oct 31"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "type": "heatmap",
+      "title": "Weekly resolution activity",
+      "grid": [
+        0,
+        13,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "unit": "resolved issues",
+      "domain": [
+        0,
+        12
+      ],
+      "columns": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "rows": [
+        {
+          "label": "Workspace",
+          "values": [
+            5,
+            8,
+            10,
+            12
+          ]
+        },
+        {
+          "label": "Search",
+          "values": [
+            3,
+            null,
+            7,
+            9
+          ]
+        },
+        {
+          "label": "Export",
+          "values": [
+            0,
+            2,
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decisions",
+      "type": "risks",
+      "title": "Make the next decision visible",
+      "grid": [
+        6,
+        13,
+        6,
+        4
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "kind": "decision",
+          "impact": "high",
+          "label": "Export retention policy",
+          "action": "Approve the retention window to unblock pilot release.",
+          "owner": "Platform",
+          "due": "2026-12-05"
+        },
+        {
+          "kind": "risk",
+          "impact": "medium",
+          "label": "Support coverage",
+          "action": "Confirm an owner for the December rollout.",
+          "owner": "Operations",
+          "due": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "type": "timeline",
+      "title": "What happens next",
+      "grid": [
+        0,
+        17,
+        8,
+        3
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "items": [
+        {
+          "date": "2026-12-05",
+          "label": "Retention decision",
+          "new": true
+        },
+        {
+          "date": "2026-12-08",
+          "label": "Workspace rollout"
+        },
+        {
+          "date": "2026-12-15",
+          "label": "Pilot feedback review"
+        }
+      ]
+    },
+    {
+      "id": "compact",
+      "type": "metric",
+      "title": "Teams contributing",
+      "grid": [
+        8,
+        17,
+        4,
+        3
+      ],
+      "sources": [
+        "fixture"
+      ],
+      "variant": "compact",
+      "value": "3",
+      "label": "cross-functional teams",
+      "context": "Product, Platform, Operations"
+    }
+  ]
+}

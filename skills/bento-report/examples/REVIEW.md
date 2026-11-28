@@ -20,3 +20,10 @@ Browser-computed transforms and opacity were sampled at two times, confirming th
 Connected vertical timelines replace the plain milestone rows. A full-width horizontal variant includes explicit dates and detail captions; both themes have dedicated examples. Horizontal timelines and the integrated vertical views were visually inspected. Tests verify chronological order, caption retention and the presence of a connected track. Timeline spacing is ordinal, not an elapsed-time scale.
 
 Both timeline layouts now have an extended fading tail and a forward arrowhead beyond the final marker. All four SVG examples and browser previews were refreshed and inspected. A regression test verifies both extensions, the transparent gradient start and the arrowhead in each layout.
+
+
+## Reporting component expansion (2026-11-28)
+
+Two new fictional datasets demonstrate monthly product/engineering status and quarterly leadership review, each rendered in Orchard and Signal. Together they exercise all twelve new components, previous-period project markers, new milestone labels, and compact metrics. The summary strip was tightened and quarterly whitespace refined after visual inspection. `reporting-comparison.jpg` pairs the monthly Orchard and quarterly Signal examples; full-resolution previews exist for all four SVGs.
+
+All four browser renders loaded their embedded fonts. Browser-measured text widths stayed within the planned data boxes, and saved full-page screenshots were inspected for layout and chart readability. The 31 Python collection tests pass, including eight new chart tests for missing-series gaps, target direction/domain, calendar-proportional lanes, waterfall reconciliation, delivery counts, missing heatmap values, prior-progress constraints, compact rendering and grayscale preservation. The skill validator passes. Physical printing, email/office SVG imports and network-disabled browser mode were not exercised in this revision; these samples require no external resources.

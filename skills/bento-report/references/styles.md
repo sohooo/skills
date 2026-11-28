@@ -37,3 +37,9 @@ Use `motion: "off"` in report JSON or `--static` on the renderer to disable moti
 Theme JSON lives in `assets/themes/`. Clone a theme into a new named JSON and change its palette, radius and font metadata. The renderer discovers themes by filename. Preserve the required fields in the existing examples. A `tiles` object maps component types to token overrides (`surface`, `ink`, `muted`, `accent`, `line`, status colors). Optional `gradient` is a list of color stops, and `motif` is `wave`, `dots`, or `rings`. These overrides change the treatment without changing the data. Component-specific treatments take precedence over the older generic `tone` hint. New fonts must be local WOFF2 files with their license and checksums in `assets/fonts/manifest.json`; no downloads during rendering.
 
 Text wrapping uses a conservative width estimate, so changing fonts still requires visual review. Do not assume the same amount of text will fit every typeface. Custom layouts should retain the grid and whitespace principles without being constrained to the example composition.
+
+## Reporting charts and recurring editions
+
+New chart tiles use quieter tonal surfaces in Orchard so exact values and markers stay legible; the summary strip anchors the page with a deeper gradient. Signal remains entirely grayscale, using inverse summary/comparison tiles and explicit marker shapes. Use semantic labels alongside every visual state. Feature changes can use the native `workflow` before/after illustration.
+
+Keep metric definitions, domains, card IDs and key positions stable between editions. Use `metric` and `trend` variants (`compact`, `standard`, `expanded`) to control prominence without omitting context. The renderer does not remember earlier reports: supply prior values explicitly and compare only equivalent scopes. See [report-planning.md](report-planning.md) for cadence-specific compositions.

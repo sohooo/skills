@@ -7,7 +7,7 @@ A collection of portable skills for use across projects.
 | Skill | Purpose |
 | --- | --- |
 | [reveal-deck](skills/reveal-deck/SKILL.md) | Create offline reveal.js keynotes with reusable themes, local fonts and connected scene animations. |
-| [bento-report](skills/bento-report/SKILL.md) | Create self-contained bento-grid SVG reports with metrics, timelines, tasks, tables and project status. |
+| [bento-report](skills/bento-report/SKILL.md) | Create self-contained weekly, monthly and quarterly SVG reports with trends, targets, delivery health, roadmaps and feature visuals. |
 
 ## Use a skill
 
@@ -48,7 +48,7 @@ Runtime dependencies and fonts are checked into `assets/vendor/`, together with 
 
 ## Bento-grid SVG reports
 
-Use [bento-report](skills/bento-report/SKILL.md) with documents, files, notes or a prompt to create monthly updates and feature announcements. It includes eight components: hero stats, single metrics, timelines, task lists, project progress, compact tables, feature spotlights and decision/risk callouts.
+Use [bento-report](skills/bento-report/SKILL.md) with documents, files, notes or a prompt to create weekly, monthly or quarterly reports and feature announcements. Its 20 components cover headline metrics, trends, targets, comparisons, delivery and project health, scorecards, roadmaps, risks, workflow illustrations, heatmaps and waterfalls, alongside the original timelines, tasks, tables and feature tiles. The skill asks about the report’s purpose, analyzes data availability, and recommends suitable visuals before rendering.
 
 Two themes are included: **Orchard** (vivid gradient tiles with Geist) and **Signal** (black-and-white tiles, JetBrains Mono, thin lines and inverted panels). Subtle wire-grid and dotted-grid animations respect reduced motion and print; use `--static` for a motion-free SVG. Each SVG embeds its font, license and curated source references; no runtime packages or network requests are needed. Some non-browser applications may substitute fonts, so inspect the intended destination.
 
@@ -86,3 +86,5 @@ python3 skills/reveal-deck/scripts/validate_deck.py skills/reveal-deck/examples/
 ```
 
 See [the demo review](skills/reveal-deck/examples/REVIEW.md) for completed browser checks and environment limitations, and [the contact sheet](skills/reveal-deck/examples/previews/contact-sheet.jpg) for all eight slides.
+
+Reporting samples: [monthly Orchard](skills/bento-report/examples/monthly-status-orchard.svg), [monthly Signal](skills/bento-report/examples/monthly-status-signal.svg), [quarterly Orchard](skills/bento-report/examples/quarterly-review-orchard.svg), [quarterly Signal](skills/bento-report/examples/quarterly-review-signal.svg), and [preview comparison](skills/bento-report/examples/reporting-comparison.jpg). Editable sources: [monthly JSON](skills/bento-report/examples/monthly-status.json) and [quarterly JSON](skills/bento-report/examples/quarterly-review.json). See [report planning](skills/bento-report/references/report-planning.md) and [visual schemas](skills/bento-report/references/report-visuals.md) for recommendations and data requirements.

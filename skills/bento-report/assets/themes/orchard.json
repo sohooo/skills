@@ -92,6 +92,106 @@
       "accent": "#653800",
       "line": "#deb66e",
       "motif": "rings"
+    },
+    "trend": {
+      "surface": "#ede6ff",
+      "accent": "#5424a8",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "target": {
+      "surface": "#e3f4df",
+      "accent": "#275f31",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "comparison": {
+      "surface": "#fff0dd",
+      "accent": "#8b4e19",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "health": {
+      "surface": "#ffffff",
+      "accent": "#4540a2",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "delivery": {
+      "surface": "#e4edff",
+      "accent": "#2651a4",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "roadmap": {
+      "surface": "#e6f2f2",
+      "accent": "#236164",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "risks": {
+      "surface": "#fff0cf",
+      "accent": "#83530b",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "scorecard": {
+      "surface": "#f0eaff",
+      "accent": "#5930a4",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "summary": {
+      "surface": "#27204c",
+      "accent": "#d5c7ff",
+      "ink": "#ffffff",
+      "muted": "#d0c8e8",
+      "line": "#675b8e",
+      "tint": "#ffffff",
+      "gradient": [
+        "#27204c",
+        "#493677"
+      ]
+    },
+    "workflow": {
+      "surface": "#e1edff",
+      "accent": "#2651a4",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "heatmap": {
+      "surface": "#f0eff8",
+      "accent": "#50458b",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
+    },
+    "waterfall": {
+      "surface": "#e4f1e9",
+      "accent": "#2e6144",
+      "ink": "#252238",
+      "muted": "#595367",
+      "line": "#c4bed2",
+      "tint": "#ffffff"
     }
   }
 }

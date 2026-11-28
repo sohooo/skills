@@ -27,3 +27,6 @@ python3 -m unittest discover -s tests -v
 ```
 
 Run the skill-creator validator for changes to `SKILL.md`. Runtime generation has no dependency on these optional validation tools.
+
+
+For reporting charts, verify units and comparable periods, absolute delta versus percentage-point labels, target direction, explicit chart domains, missing-value gaps, and calendar-proportional roadmap positions. Reconcile delivery totals and waterfall changes. Check prior-progress markers only use the same denominator. Validate summary facts against supporting tiles. Test Signal without relying on color to interpret health or target markers. Check both compact and expanded variants at the intended viewing size.
