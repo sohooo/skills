@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bento Report"
+  short_description: "Create bento-grid SVG reports and feature highlights"
+  default_prompt: "Use $bento-report to turn my documents and notes into a monthly SVG report."

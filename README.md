@@ -7,6 +7,7 @@ A collection of portable skills for use across projects.
 | Skill | Purpose |
 | --- | --- |
 | [reveal-deck](skills/reveal-deck/SKILL.md) | Create offline reveal.js keynotes with reusable themes, local fonts and connected scene animations. |
+| [bento-report](skills/bento-report/SKILL.md) | Create self-contained bento-grid SVG reports with metrics, timelines, tasks, tables and project status. |
 
 ## Use a skill
 
@@ -44,6 +45,38 @@ Edit the generated `index.html` and `deck.css`, or pass `--slides path/to/slides
 Signal is the first theme: near-black and warm-white canvases, blue geometry, JetBrains Mono and Geist. New themes live under `assets/themes/` with CSS, metadata and authoring guidance. See [the theme contract](skills/reveal-deck/references/themes.md).
 
 Runtime dependencies and fonts are checked into `assets/vendor/`, together with their licenses and a version/source/checksum manifest. The demo includes its own copy so it can travel independently. Browser and Python installations are prerequisites, not vendored applications. Optional screenshot/test tools are not required to generate or view a deck.
+
+## Bento-grid SVG reports
+
+Use [bento-report](skills/bento-report/SKILL.md) with documents, files, notes or a prompt to create monthly updates and feature announcements. It includes eight components: hero stats, single metrics, timelines, task lists, project progress, compact tables, feature spotlights and decision/risk callouts.
+
+Two themes are included: **Orchard** (vivid gradient tiles with Geist) and **Signal** (black-and-white tiles, JetBrains Mono, thin lines and inverted panels). Subtle wire-grid and dotted-grid animations respect reduced motion and print; use `--static` for a motion-free SVG. Each SVG embeds its font, license and curated source references; no runtime packages or network requests are needed. Some non-browser applications may substitute fonts, so inspect the intended destination.
+
+> Use $bento-report to turn these release notes and project updates into a November report. Use the Signal theme and highlight shipped features, blockers and December priorities.
+
+Render the included fictional example:
+
+```sh
+python3 skills/bento-report/scripts/render_report.py skills/bento-report/examples/monthly-report.json ./report.svg --theme orchard
+```
+
+The renderer accepts structured JSON prepared from the supplied documents; it does not parse arbitrary documents itself. Existing output files are protected from overwrite. Copy the entire `skills/bento-report/` directory to install it independently.
+
+Examples: [Orchard SVG](skills/bento-report/examples/orchard.svg), [Signal SVG](skills/bento-report/examples/signal.svg), [theme comparison](skills/bento-report/examples/theme-comparison.jpg), and [editable report data](skills/bento-report/examples/monthly-report.json).
+
+Timeline views support connected vertical tracks inside reports and wide horizontal release roadmaps. Examples: [Orchard timeline](skills/bento-report/examples/timeline-orchard.svg), [Signal timeline](skills/bento-report/examples/timeline-signal.svg), and [timeline data](skills/bento-report/examples/timeline.json). Set `"layout": "horizontal"` on a timeline card for the wide view.
+
+## Offline developer documentation
+
+The skill includes the [complete English reveal.js documentation snapshot](skills/reveal-deck/references/revealjs/INDEX.md): 41 Markdown pages covering configuration, API, animation, plugins and more, plus demo source and repository images. Agents can consult it without internet access. Reading copies use local documentation links; upstream originals, licensing metadata and checksums are retained.
+
+The documentation is pinned to an upstream commit separately from the reveal.js 6.0.2 runtime. It includes reference material for integrations that are not bundled in the deck. Remote videos, the commercial course and linked third-party resources are not mirrored. The documentation remains in the skill, so generated decks keep their existing size.
+
+Verify the snapshot offline:
+
+```sh
+python3 skills/reveal-deck/scripts/vendor_docs.py --check skills/reveal-deck/references/revealjs
+```
 
 ## Development checks
 

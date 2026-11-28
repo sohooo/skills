@@ -1,0 +1,97 @@
+{
+  "name": "orchard",
+  "label": "Orchard",
+  "font": "Geist",
+  "font_file": "geist/Geist-Regular.woff2",
+  "background": "#f0edf8",
+  "surface": "#ffffff",
+  "ink": "#1d1d1f",
+  "muted": "#64666e",
+  "line": "#e1e3e8",
+  "accent": "#2059d8",
+  "tint": "#eaf0ff",
+  "radius": 30,
+  "good": "#237444",
+  "warning": "#8c560c",
+  "bad": "#af3547",
+  "heading_tracking": -1.4,
+  "tiles": {
+    "hero": {
+      "surface": "#4020a0",
+      "gradient": [
+        "#352080",
+        "#733ae4",
+        "#b251cc"
+      ],
+      "ink": "#ffffff",
+      "muted": "#ece2ff",
+      "accent": "#ffffff",
+      "line": "#7953b5",
+      "motif": "wave"
+    },
+    "metric": {
+      "surface": "#d9fa62",
+      "gradient": [
+        "#eafb93",
+        "#bce945"
+      ],
+      "ink": "#202b10",
+      "muted": "#45551e",
+      "accent": "#202b10",
+      "line": "#c0da6b",
+      "motif": "rings"
+    },
+    "projects": {
+      "accent": "#7540d8",
+      "good": "#7540d8",
+      "bad": "#ba3b5f"
+    },
+    "timeline": {
+      "surface": "#ffe4cf",
+      "ink": "#44270f",
+      "muted": "#7a4c2d",
+      "accent": "#a34a13",
+      "line": "#eac09b",
+      "motif": "dots"
+    },
+    "tasks": {
+      "surface": "#e7e0fa",
+      "ink": "#30214d",
+      "muted": "#68547f",
+      "accent": "#604198",
+      "line": "#cbbce4"
+    },
+    "table": {
+      "surface": "#172c45",
+      "ink": "#ffffff",
+      "muted": "#c3d3e6",
+      "line": "#496078",
+      "accent": "#ffffff"
+    },
+    "feature": {
+      "surface": "#104bd9",
+      "gradient": [
+        "#073998",
+        "#2366e9",
+        "#4591e8"
+      ],
+      "ink": "#ffffff",
+      "muted": "#e3efff",
+      "accent": "#ffffff",
+      "line": "#4985e0",
+      "motif": "wave"
+    },
+    "callout": {
+      "surface": "#ffd582",
+      "gradient": [
+        "#ffe8a5",
+        "#ffbd70"
+      ],
+      "ink": "#442c13",
+      "muted": "#775023",
+      "accent": "#653800",
+      "line": "#deb66e",
+      "motif": "rings"
+    }
+  }
+}

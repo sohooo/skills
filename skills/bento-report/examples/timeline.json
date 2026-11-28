@@ -1,0 +1,60 @@
+{
+  "title": "November release timeline",
+  "period": "November 2026",
+  "edition": "Product & engineering",
+  "summary": "Four milestones, one connected product story.",
+  "demo": true,
+  "footer": "Example monthly report / Figures and project names are fictional.",
+  "sources": [
+    {
+      "id": "demo-notes",
+      "label": "Illustrative November release notes",
+      "locator": "Demo fixture; not real company data"
+    },
+    {
+      "id": "demo-tasks",
+      "label": "Illustrative project tracker",
+      "locator": "Demo fixture; not real company data"
+    }
+  ],
+  "cards": [
+    {
+      "id": "timeline",
+      "type": "timeline",
+      "grid": [
+        0,
+        0,
+        12,
+        3
+      ],
+      "eyebrow": "Milestones",
+      "title": "From launch to learning",
+      "items": [
+        {
+          "date": "2026-11-04",
+          "label": "Workspace refresh launched",
+          "detail": "Available to all teams"
+        },
+        {
+          "date": "2026-11-11",
+          "label": "Project views entered beta",
+          "detail": "Pilot cohort enabled"
+        },
+        {
+          "date": "2026-11-18",
+          "label": "Search shortcuts shipped",
+          "detail": "Keyboard-first navigation"
+        },
+        {
+          "date": "2026-11-25",
+          "label": "Pilot review completed",
+          "detail": "Feedback informs December"
+        }
+      ],
+      "sources": [
+        "demo-notes"
+      ],
+      "layout": "horizontal"
+    }
+  ]
+}

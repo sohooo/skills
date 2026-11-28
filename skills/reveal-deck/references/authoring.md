@@ -1,5 +1,9 @@
 # Authoring and verification
 
+## Framework reference
+
+Use the [offline documentation index](revealjs/INDEX.md) for the complete English upstream manual. It includes configuration defaults, API methods, plugin development, and animation examples. The documentation snapshot and runtime have separate pins; check their version notes when applying newer features. Documentation stays with the skill and is not copied into generated decks.
+
 ## Output anatomy
 
 `index.html` contains the actual slides and speaker notes. `deck.css` holds deck-specific compositions. `deck.js` initializes reveal.js after local fonts load. `deck-config.js` contains theme defaults. `themes/` and `vendor/` contain all runtime assets. `PRESENTING.txt` gives presenter instructions.
@@ -32,6 +36,10 @@ Fragments reveal a smaller point without changing the scene:
 ```
 
 Do not nest important information only in animation. Every reveal must remain readable when reduced motion is on and in print. The runtime respects the OS reduced-motion preference, including changes during a presentation.
+
+## Data-driven brand components
+
+Use [data-motion.md](data-motion.md) for count-up metrics and the annual timeline. These are bundled declarative components driven by slide entry, with final static states for accessibility and print. Do not combine their visibility with fragment triggers.
 
 ## Offline constraints
 

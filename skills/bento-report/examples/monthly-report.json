@@ -1,0 +1,22 @@
+{
+  "title": "A month of forward motion",
+  "period": "November 2026",
+  "edition": "Product & engineering",
+  "summary": "A clearer workspace. Faster handoffs. A stronger foundation for the next release.",
+  "demo": true,
+  "footer": "Example monthly report / Figures and project names are fictional.",
+  "sources": [
+    {"id": "demo-notes", "label": "Illustrative November release notes", "locator": "Demo fixture; not real company data"},
+    {"id": "demo-tasks", "label": "Illustrative project tracker", "locator": "Demo fixture; not real company data"}
+  ],
+  "cards": [
+    {"id":"overview","type":"hero","grid":[0,0,8,3],"eyebrow":"The month at a glance","title":"Small changes. Lasting impact.","body":"Three teams turned customer feedback into a more focused product.","stats":[{"value":"12","label":"features shipped"},{"value":"38","label":"tasks completed"},{"value":"3","label":"teams contributing"}],"sources":["demo-notes","demo-tasks"]},
+    {"id":"adoption","type":"metric","grid":[8,0,4,3],"eyebrow":"Early adoption","title":"A new daily habit","value":"84%","label":"pilot teams active weekly","context":"21/25 teams · November cohort","tone":"accent","sources":["demo-notes"]},
+    {"id":"projects","type":"projects","grid":[0,3,6,3],"eyebrow":"Delivery","title":"Project pulse","items":[{"label":"Workspace refresh","status":"done","done":12,"total":12},{"label":"Shared project views","status":"active","done":18,"total":24},{"label":"Audit export","status":"blocked","done":8,"total":14}],"sources":["demo-tasks"]},
+    {"id":"timeline","type":"timeline","grid":[6,3,6,3],"eyebrow":"Milestones","title":"November, in four moments","items":[{"date":"2026-11-04","label":"Workspace refresh launched"},{"date":"2026-11-11","label":"Project views entered beta"},{"date":"2026-11-18","label":"Search shortcuts shipped"},{"date":"2026-11-25","label":"Pilot review completed"}],"sources":["demo-notes"]},
+    {"id":"next","type":"tasks","grid":[0,6,5,3],"eyebrow":"Next up","title":"December priorities","items":[{"label":"Expand project views","status":"active","owner":"Product","due":"Dec 08"},{"label":"Resolve export dependency","status":"blocked","owner":"Platform","due":"Dec 12"},{"label":"Publish onboarding guide","status":"planned","owner":"Design","due":"Dec 15"}],"sources":["demo-tasks"]},
+    {"id":"releases","type":"table","grid":[5,6,7,3],"eyebrow":"Release ledger","title":"What changed","columns":["FEATURE","STATE","RELEASE"],"widths":[3,2,2],"rows":[["Workspace refresh","Shipped","Nov 04"],["Project views","Beta","Nov 11"],["Search shortcuts","Shipped","Nov 18"],["Audit export","Blocked","Pending"]],"sources":["demo-notes","demo-tasks"]},
+    {"id":"feature","type":"feature","grid":[0,9,8,3],"eyebrow":"Feature spotlight","title":"One view. Shared context.","body":"Project views bring ownership, milestones and decisions into one place.","highlights":["A saved view for every team","Clear ownership beside each milestone","Available to the pilot cohort"],"tone":"accent","sources":["demo-notes"]},
+    {"id":"attention","type":"callout","grid":[8,9,4,3],"eyebrow":"Needs a decision","title":"Unblock the export","body":"Confirm the retention policy before the audit export moves to review.","footer":"Owner: Platform · Decision by Dec 05","sources":["demo-tasks"]}
+  ]
+}

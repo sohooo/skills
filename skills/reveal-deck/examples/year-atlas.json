@@ -1,0 +1,158 @@
+{
+  "year": 2025,
+  "title": "Thirty moments. One connected year.",
+  "eyebrow": "Illustrative data / Monthly atlas",
+  "note": "All 30 milestones are fictional design-demo data.",
+  "events": [
+    {
+      "date": "2025-01-05",
+      "title": "Shared workspace",
+      "subtitle": "One home for every team"
+    },
+    {
+      "date": "2025-01-15",
+      "title": "Faster setup",
+      "subtitle": "Start in three steps"
+    },
+    {
+      "date": "2025-01-25",
+      "title": "Design tokens",
+      "subtitle": "A consistent visual system"
+    },
+    {
+      "date": "2025-02-05",
+      "title": "Search shortcuts",
+      "subtitle": "Find work from the keyboard"
+    },
+    {
+      "date": "2025-02-15",
+      "title": "Team templates",
+      "subtitle": "Reuse what works"
+    },
+    {
+      "date": "2025-02-25",
+      "title": "Access controls",
+      "subtitle": "Clear roles and ownership"
+    },
+    {
+      "date": "2025-03-05",
+      "title": "Project views",
+      "subtitle": "See the work your way"
+    },
+    {
+      "date": "2025-03-15",
+      "title": "Saved filters",
+      "subtitle": "Return to your focus"
+    },
+    {
+      "date": "2025-03-25",
+      "title": "Activity feed",
+      "subtitle": "Changes in one place"
+    },
+    {
+      "date": "2025-04-05",
+      "title": "Public launch",
+      "subtitle": "The toolkit goes live"
+    },
+    {
+      "date": "2025-04-15",
+      "title": "Import tools",
+      "subtitle": "Bring existing work along"
+    },
+    {
+      "date": "2025-04-25",
+      "title": "Review queues",
+      "subtitle": "Keep decisions moving"
+    },
+    {
+      "date": "2025-05-05",
+      "title": "Release notes",
+      "subtitle": "Every change explained"
+    },
+    {
+      "date": "2025-05-15",
+      "title": "Usage insights",
+      "subtitle": "Understand team adoption"
+    },
+    {
+      "date": "2025-05-25",
+      "title": "Export workflows",
+      "subtitle": "Take your data with you"
+    },
+    {
+      "date": "2025-06-05",
+      "title": "Batch actions",
+      "subtitle": "Less repetitive work"
+    },
+    {
+      "date": "2025-06-15",
+      "title": "New integrations",
+      "subtitle": "Connect daily tools"
+    },
+    {
+      "date": "2025-06-25",
+      "title": "Shared dashboards",
+      "subtitle": "A common view of progress"
+    },
+    {
+      "date": "2025-07-08",
+      "title": "Mobile polish",
+      "subtitle": "Review work on the move"
+    },
+    {
+      "date": "2025-07-22",
+      "title": "Quick commands",
+      "subtitle": "Frequent actions, faster"
+    },
+    {
+      "date": "2025-08-08",
+      "title": "Team rollout",
+      "subtitle": "Welcome the next cohort"
+    },
+    {
+      "date": "2025-08-22",
+      "title": "Guided onboarding",
+      "subtitle": "Learn in the workspace"
+    },
+    {
+      "date": "2025-09-08",
+      "title": "Audit history",
+      "subtitle": "Trace important changes"
+    },
+    {
+      "date": "2025-09-22",
+      "title": "Better handoffs",
+      "subtitle": "Context stays with the work"
+    },
+    {
+      "date": "2025-10-08",
+      "title": "Performance pass",
+      "subtitle": "Shorter loading times"
+    },
+    {
+      "date": "2025-10-22",
+      "title": "Offline drafts",
+      "subtitle": "Keep ideas moving"
+    },
+    {
+      "date": "2025-11-08",
+      "title": "Customer review",
+      "subtitle": "Feedback from every team"
+    },
+    {
+      "date": "2025-11-22",
+      "title": "Quality sprint",
+      "subtitle": "Resolve the rough edges"
+    },
+    {
+      "date": "2025-12-08",
+      "title": "Year retrospective",
+      "subtitle": "Make the learning visible"
+    },
+    {
+      "date": "2025-12-22",
+      "title": "Next year roadmap",
+      "subtitle": "Turn insights into plans"
+    }
+  ]
+}

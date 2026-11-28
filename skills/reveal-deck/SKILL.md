@@ -16,6 +16,16 @@ Produce a portable, editable HTML deck using this skill's vendored reveal.js run
 5. Run the validator and review every slide in a browser, including intermediate reveals and backward navigation. Check text fit, contrast, visual rhythm and object continuity. Correct observed issues. See the verification checklist in authoring.md; clearly distinguish static checks from browser tests actually performed.
 6. Deliver the whole output directory (or a ZIP of it), a link to its `index.html`, and a compact visual preview when available. Explain how to open it and disclose any unverified behavior. Never deliver just the HTML when it depends on sibling assets.
 
+## Brand components
+
+For headline metrics and annual activity reviews, read [data-motion.md](references/data-motion.md). The bundled runtime supports fixed 900 ms count-up figures and a date-driven year progress bar that reveals events on their calendar dates. For up to 30 short milestones, the same reference documents a dense month-panel atlas and `build_year_review.py`, which generates either twelve monthly steps or one continuous scene from a single JSON event list. Reduced-motion and print show completed states; the Signal demo includes working examples.
+
+## Offline framework documentation
+
+The [local reveal.js documentation index](references/revealjs/INDEX.md) contains the complete English upstream Markdown page set, code examples and API/configuration references. Consult it before browsing for framework details; read only the pages needed for the current task. It also records the pinned source revision and compatibility boundaries with the bundled runtime.
+
+For common questions: [configuration](references/revealjs/pages/config.md), [Auto-Animate](references/revealjs/pages/auto-animate.md), [API](references/revealjs/pages/api.md), [plugins](references/revealjs/pages/plugins.md), and [PDF export](references/revealjs/pages/pdf-export.md). These are reference material, not permission to install packages or introduce online dependencies. Only core and notes are bundled; other documented integrations need their own local assets before use.
+
 ## Generate
 
 Python 3.9+ and its standard library are sufficient. No npm install, bundler or network access is needed.

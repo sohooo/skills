@@ -1,0 +1,235 @@
+{
+  "sections": [
+    {
+      "label": "Getting Started",
+      "items": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Demo",
+          "url": "/?demo",
+          "class": "demo-link"
+        },
+        {
+          "label": "Installation",
+          "url": "/installation/"
+        },
+        {
+          "label": "React",
+          "url": "/react/",
+          "new": true
+        }
+      ]
+    },
+    {
+      "label": "Support",
+      "items": [
+        {
+          "label": "Video Course",
+          "url": "/course"
+        },
+        {
+          "label": "Sponsor",
+          "url": "https://github.com/sponsors/hakimel",
+          "external": true
+        }
+      ]
+    },
+    {
+      "label": "Content",
+      "items": [
+        {
+          "label": "Markup",
+          "url": "/markup/"
+        },
+        {
+          "label": "Markdown",
+          "url": "/markdown/"
+        },
+        {
+          "label": "Backgrounds",
+          "url": "/backgrounds/"
+        },
+        {
+          "label": "Media",
+          "url": "/media/"
+        },
+        {
+          "label": "Lightbox",
+          "url": "/lightbox/",
+          "new": true
+        },
+        {
+          "label": "Code",
+          "url": "/code/"
+        },
+        {
+          "label": "Math",
+          "url": "/math/"
+        },
+        {
+          "label": "Fragments",
+          "url": "/fragments/"
+        },
+        {
+          "label": "Links",
+          "url": "/links/"
+        },
+        {
+          "label": "Layout",
+          "url": "/layout/"
+        },
+        {
+          "label": "Slide Visibility",
+          "url": "/slide-visibility/"
+        }
+      ]
+    },
+    {
+      "label": "Customization",
+      "items": [
+        {
+          "label": "Themes",
+          "url": "/themes/"
+        },
+        {
+          "label": "Transitions",
+          "url": "/transitions/"
+        },
+        {
+          "label": "Config Options",
+          "url": "/config/"
+        },
+        {
+          "label": "Presentation Size",
+          "url": "/presentation-size/"
+        }
+      ]
+    },
+    {
+      "label": "Features",
+      "items": [
+        {
+          "label": "Vertical Slides",
+          "url": "/vertical-slides/"
+        },
+        {
+          "label": "Auto-Animate",
+          "url": "/auto-animate/"
+        },
+        {
+          "label": "Auto-Slide",
+          "url": "/auto-slide/"
+        },
+        {
+          "label": "Speaker View",
+          "url": "/speaker-view/"
+        },
+        {
+          "label": "Scroll View",
+          "url": "/scroll-view/",
+          "new": true
+        },
+        {
+          "label": "Slide Numbers",
+          "url": "/slide-numbers/"
+        },
+        {
+          "label": "Jump to Slide",
+          "url": "/jump-to-slide/"
+        },
+        {
+          "label": "Touch Navigation",
+          "url": "/touch-navigation/"
+        },
+        {
+          "label": "PDF Export",
+          "url": "/pdf-export/"
+        },
+        {
+          "label": "Overview Mode",
+          "url": "/overview/"
+        },
+        {
+          "label": "Fullscreen Mode",
+          "url": "/fullscreen/"
+        }
+      ]
+    },
+    {
+      "label": "API",
+      "items": [
+        {
+          "label": "Initialization",
+          "url": "/initialization/"
+        },
+        {
+          "label": "API Methods",
+          "url": "/api/"
+        },
+        {
+          "label": "Events",
+          "url": "/events/"
+        },
+        {
+          "label": "Keyboard",
+          "url": "/keyboard/"
+        },
+        {
+          "label": "Presentation State",
+          "url": "/presentation-state/"
+        },
+        {
+          "label": "postMessage",
+          "url": "/postmessage/"
+        }
+      ]
+    },
+    {
+      "label": "Plugins",
+      "items": [
+        {
+          "label": "Using Plugins",
+          "url": "/plugins/"
+        },
+        {
+          "label": "Built-in Plugins",
+          "url": "/plugins/#built-in-plugins"
+        },
+        {
+          "label": "Creating a Plugin",
+          "url": "/creating-plugins/"
+        },
+        {
+          "label": "Multiplex",
+          "url": "/multiplex/"
+        },
+        {
+          "label": "Third Party Plugins",
+          "url": "https://github.com/hakimel/reveal.js/wiki/Plugins,-Tools-and-Hardware",
+          "external": true
+        }
+      ]
+    },
+    {
+      "label": "Other",
+      "items": [
+        {
+          "label": "Upgrade Instructions",
+          "url": "/upgrading/"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://github.com/hakimel/reveal.js/releases",
+          "external": true
+        },
+        {
+          "label": "React (Manual Setup)",
+          "url": "/react-legacy/"
+        }
+      ]
+    }
+  ]
+}
