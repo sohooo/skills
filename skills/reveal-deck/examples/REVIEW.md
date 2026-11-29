@@ -28,3 +28,10 @@ Browser review confirmed final counter formatting, intermediate date-driven even
 The demo now contains 22 slides. Slides 10–21 add a twelve-step year atlas generated from `year-atlas.json`, which contains 30 fictional title/subtitle events. `year-atlas-preview.jpg` shows December with all 30 entries visible. The first dense-layout review exposed a row-spacing issue; panel heights and subtitle sizing were adjusted before the final screenshot.
 
 Browser checks visited every month in reverse and verified the exact month-end dates and accumulated visible-item totals (January: 3, February: 6, March: 9, April: 12, May: 15, June: 18, July: 20, August: 22, September: 24, October: 26, November: 28, December: 30). Forward stepping from January to February also passed. No console errors or warnings appeared. Both continuous and monthly JSON-to-deck generation paths passed offline-resource validation. The 23 Python tests and deterministic JavaScript motion checks pass, including leap-year monthly endpoints and reduced-motion completed-month behavior. Continuous atlas mode shares the tested timeline runtime but was not separately visually reviewed; physical printing and OS reduced-motion settings were not exercised.
+
+
+## Paired Folio and Blueprint themes (2026-11-29)
+
+All ten slides across the two five-slide demos were inspected at 1280 × 720, including typography, connected diagrams/code, count-up metrics and completed year timelines. Screenshots are in `paired-previews/`. Generated decks pass resource validation after relocation and include their own themes, runtime and fonts.
+
+The collection now has 39 passing Python tests, including matching palette tokens, text contrast of at least 4.5:1 on themed tile surfaces, and theme portability. Existing JavaScript motion and detail-view checks pass. Skill validators pass. Browser review used localhost; direct-file viewing, network-disabled mode, physical printing and OS reduced-motion settings were not separately exercised for these themes.

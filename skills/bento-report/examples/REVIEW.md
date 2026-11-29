@@ -40,3 +40,10 @@ All 36 Python collection tests pass, including five detail-view tests for self-c
 Browser checks at 390 × 844 exposed a retained-scroll-position bug between tiles. The viewer now resets both scroll axes on each open; replaying the scenario verified a zero scroll offset. The close button measures 44 px. The new footer scrolls to the remaining content and changes to an end-of-details state. At 320 × 740, the wide Signal workflow preview supports keyboard horizontal scrolling without creating horizontal overflow in the surrounding detail panel. The browser viewport was restored to its original size after testing, and desktop screenshots were refreshed. `interactive-mobile-preview.jpg` records the narrow Orchard view.
 
 All 36 Python tests and the new dependency-free JavaScript viewer regression checks pass. The runtime checks cover reduced/static motion paths without an OS preference change. Actual no-JavaScript browsing, physical printing and assistive-technology sessions remain untested.
+
+
+## Paired Folio and Blueprint themes (2026-11-29)
+
+The quarterly SVGs and adoption detail views were inspected in both themes. Embedded fonts loaded and measured SVG text widths stayed within planned boxes. Full-page report and detail previews are saved beside the examples. Both themes render all four component fixtures and self-contained interactive HTML.
+
+The collection now has 39 passing Python tests, including matching palette tokens, text contrast of at least 4.5:1 on themed tile surfaces, and theme portability. Existing JavaScript motion and detail-view checks pass. Skill validators pass. Browser review used localhost; direct-file viewing, network-disabled mode, physical printing and OS reduced-motion settings were not separately exercised for these themes.

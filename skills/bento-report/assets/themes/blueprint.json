@@ -1,0 +1,64 @@
+{
+  "name": "blueprint",
+  "label": "Blueprint",
+  "background": "#091b2d",
+  "surface": "#102a40",
+  "ink": "#e4f4ff",
+  "muted": "#a5bed1",
+  "line": "#365368",
+  "accent": "#72e0ef",
+  "tint": "#19394f",
+  "good": "#9ee4c5",
+  "warning": "#edce8d",
+  "bad": "#ffb7aa",
+  "radius": 3,
+  "font": "JetBrains Mono",
+  "font_file": "jetbrains-mono/JetBrainsMono-Regular.woff2",
+  "heading_tracking": -1.2,
+  "tiles": {
+    "hero": {
+      "surface": "#103048",
+      "motif": "grid"
+    },
+    "summary": {
+      "surface": "#103048",
+      "motif": "grid"
+    },
+    "feature": {
+      "surface": "#103048",
+      "motif": "grid"
+    },
+    "metric": {
+      "surface": "#bceef3",
+      "ink": "#102a40",
+      "muted": "#35586d",
+      "line": "#80bac5",
+      "accent": "#164c66",
+      "tint": "#d9f6f8"
+    },
+    "comparison": {
+      "surface": "#bceef3",
+      "ink": "#102a40",
+      "muted": "#35586d",
+      "line": "#80bac5",
+      "accent": "#164c66",
+      "tint": "#d9f6f8"
+    },
+    "timeline": {
+      "surface": "#0d2438",
+      "motif": "grid"
+    },
+    "workflow": {
+      "surface": "#0d2438",
+      "motif": "grid"
+    },
+    "callout": {
+      "surface": "#182f44",
+      "accent": "#edce8d"
+    },
+    "risks": {
+      "surface": "#182f44",
+      "accent": "#edce8d"
+    }
+  }
+}

@@ -5,7 +5,7 @@ description: Turn supplied documents, files, notes, or a prompt into an editable
 
 # Bento report
 
-Create an information-rich, self-contained SVG from the user's material. Timelines support both compact vertical tracks and wide horizontal milestone views. Use the **Orchard** theme for vivid gradient tiles or **Signal** for mostly black-and-white technical reports with coding typography. This skill is independently portable; fonts and scripts are included here.
+Create an information-rich, self-contained SVG from the user's material. Timelines support both compact vertical tracks and wide horizontal milestone views. Use the **Orchard** theme for vivid gradient tiles or **Signal** for mostly black-and-white technical reports with coding typography. For a coordinated deck and report, use **Folio** (warm editorial) or **Blueprint** (technical navy/cyan). This skill is independently portable; fonts and scripts are included here.
 
 ## From material to report
 

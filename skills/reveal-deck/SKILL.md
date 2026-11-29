@@ -5,7 +5,7 @@ description: Create or edit offline reveal.js presentations from supplied conten
 
 # Reveal deck
 
-Produce a portable, editable HTML deck using this skill's vendored reveal.js runtime and theme assets. The default theme is **Signal**. Resolve all paths relative to this SKILL.md; do not assume the skill lives in the project being edited.
+Produce a portable, editable HTML deck using this skill's vendored reveal.js runtime and theme assets. The default theme is **Signal**. **Folio** (warm editorial) and **Blueprint** (technical navy/cyan) are coordinated with the same-named bento-report themes. Resolve all paths relative to this SKILL.md; do not assume the skill lives in the project being edited.
 
 ## Workflow
 

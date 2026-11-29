@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Blueprint — Paired theme demo</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="themes/blueprint/theme.css?v=2">
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <div class="reveal"><div class="slides">
+<section aria-label="Considered by design">
+<p class="positioned eyebrow muted" style="left:100px;top:90px">Blueprint / A coordinated visual system</p>
+<h1 class="positioned" style="left:100px;top:255px;width:950px;font-size:116px">Considered<br>by design<span class="accent">.</span></h1>
+<p class="positioned muted" style="left:100px;top:590px;width:830px">The same identity.<br>From keynote to monthly report.</p>
+<div class="positioned brand-frame" style="left:1080px;top:225px;width:420px;height:420px" aria-hidden="true"><div class="positioned brand-mark" style="left:90px;top:90px;width:240px;height:240px"></div></div>
+<div class="positioned rule" style="left:100px;top:770px;width:1400px"></div>
+<p class="positioned caption muted" style="left:100px;top:798px">01 / Color, typography, geometry</p>
+<aside class="notes">A visual theme demonstration, with fictional metrics and milestones. All type and framework assets are local.</aside>
+</section>
+<section data-auto-animate data-auto-animate-id="theme-system" aria-label="A shared visual language">
+<h2 class="positioned" style="left:100px;top:110px;width:1400px">A shared visual language.</h2>
+<div class="positioned node" data-id="input" style="left:160px;top:350px;width:260px;height:230px">Evidence</div>
+<div class="positioned connector" style="left:450px;top:465px;width:190px" aria-hidden="true"></div>
+<div class="positioned node active" data-id="identity" style="left:670px;top:350px;width:260px;height:230px"><span class="node-label" data-id="identity-label">Identity</span></div>
+<div class="positioned connector" style="left:960px;top:465px;width:190px" aria-hidden="true"></div>
+<div class="positioned node" data-id="output" style="left:1180px;top:350px;width:260px;height:230px">Clarity</div>
+<p class="positioned muted" style="left:160px;top:670px;width:1280px">A consistent system gives the content room to change.</p>
+<aside class="notes">The central component persists into the next slide using Auto-Animate.</aside>
+</section>
+<section data-auto-animate data-auto-animate-id="theme-system" aria-label="Inside the identity">
+<h2 class="positioned" style="left:100px;top:110px;width:1400px">Inside the identity.</h2>
+<div class="positioned node detail" data-id="identity" style="left:100px;top:280px;width:1400px;height:420px"><span class="node-label accent" data-id="identity-label">Identity</span><pre style="margin-top:32px"><code><span class="code-key">const</span> theme = {
+  name: <span class="code-string">"blueprint"</span>,
+  formats: [<span class="code-string">"keynote"</span>, <span class="code-string">"report"</span>]
+};</code></pre></div>
+<p class="positioned caption muted" style="left:100px;top:770px">Shared palette. Format-specific composition.</p>
+<aside class="notes">Illustrative code, not the generator API. The theme is independently bundled in each skill.</aside>
+</section>
+<section aria-label="Evidence with perspective">
+<p class="positioned eyebrow muted" style="left:100px;top:90px">Illustrative data / Pilot adoption</p>
+<div class="positioned accent" data-count-to="84" data-count-suffix="%" style="left:100px;top:255px;font-size:240px;line-height:1">84%</div>
+<h2 class="positioned" style="left:850px;top:300px;width:660px;font-size:64px">Evidence.<br>With perspective.</h2>
+<p class="positioned muted" style="left:100px;top:585px;width:650px">21 of 25 pilot teams.<br>Up 9 percentage points.</p>
+<p class="positioned caption muted" style="left:850px;top:545px;width:600px">Fictional demo figures.<br>A pilot, not company-wide adoption.</p>
+<aside class="notes">The metric uses the fixed 900 ms count-up. The same data appears in the matching report sample.</aside>
+</section>
+<section class="light" data-background-color="#e4f4ff" aria-label="A year taking shape">
+<p class="positioned eyebrow muted" style="left:100px;top:85px">Illustrative data / 2026</p>
+<h2 class="positioned" style="left:100px;top:165px;width:1400px">A year taking shape.</h2>
+<div data-year-timeline="2026" data-year-duration="8000"><div class="year-events">
+<article class="year-event" data-event-date="2026-02-14"><time>14.02. / Foundation</time><h3>Shared<br>workspace.</h3><p>One place to begin.</p></article>
+<article class="year-event" data-event-date="2026-05-06"><time>06.05. / Launch</time><h3>From idea<br>to release.</h3><p>The toolkit goes live.</p></article>
+<article class="year-event" data-event-date="2026-09-18"><time>18.09. / Expansion</time><h3>Teams grow.<br>Work flows.</h3><p>Reach new projects.</p></article>
+<article class="year-event" data-event-date="2026-12-10"><time>10.12. / Reflection</time><h3>Learn.<br>Build again.</h3><p>Shape the next chapter.</p></article>
+</div><div class="year-rail"><div class="year-labels"><span>1.1.2026</span><span class="year-current" aria-hidden="true">31.12.</span><span>31.12.2026</span></div><div class="year-bar" aria-hidden="true"><div class="year-bar-fill"></div></div></div></div>
+<aside class="notes">The timeline progresses through the year in eight seconds. Dates trigger the fictional events. Reduced motion and print show the final state.</aside>
+</section>
+
+  </div></div>
+  <script src="vendor/reveal/reveal.js"></script>
+  <script src="vendor/reveal/notes.js"></script>
+  <script src="deck-config.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

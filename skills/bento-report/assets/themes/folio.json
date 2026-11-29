@@ -1,0 +1,66 @@
+{
+  "name": "folio",
+  "label": "Folio",
+  "background": "#f6f1e8",
+  "surface": "#fffdf8",
+  "ink": "#292620",
+  "muted": "#6b6158",
+  "line": "#cbbfb0",
+  "accent": "#a34127",
+  "tint": "#eee3d4",
+  "good": "#3f684c",
+  "warning": "#875c18",
+  "bad": "#a34127",
+  "radius": 8,
+  "font": "Geist",
+  "font_file": "geist/Geist-Regular.woff2",
+  "heading_tracking": -1.2,
+  "tiles": {
+    "hero": {
+      "surface": "#292620",
+      "ink": "#fff5e6",
+      "muted": "#d8c8b3",
+      "line": "#6e5d4b",
+      "accent": "#f4b797",
+      "tint": "#3d342b"
+    },
+    "summary": {
+      "surface": "#292620",
+      "ink": "#fff5e6",
+      "muted": "#d8c8b3",
+      "line": "#6e5d4b",
+      "accent": "#f4b797",
+      "tint": "#3d342b"
+    },
+    "metric": {
+      "surface": "#ead8bb",
+      "ink": "#392c20",
+      "muted": "#67513d",
+      "line": "#c2aa89",
+      "accent": "#87391f"
+    },
+    "comparison": {
+      "surface": "#ead8bb",
+      "ink": "#392c20",
+      "muted": "#67513d",
+      "line": "#c2aa89",
+      "accent": "#87391f"
+    },
+    "feature": {
+      "surface": "#efe4d4",
+      "accent": "#a34127"
+    },
+    "workflow": {
+      "surface": "#efe4d4",
+      "accent": "#a34127"
+    },
+    "callout": {
+      "surface": "#fae4d8",
+      "accent": "#8e3821"
+    },
+    "risks": {
+      "surface": "#fae4d8",
+      "accent": "#8e3821"
+    }
+  }
+}

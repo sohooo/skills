@@ -19,7 +19,7 @@ Example request:
 
 ## Try the demo
 
-Open [the Signal demo](skills/reveal-deck/examples/signal-demo/index.html) in a browser, keeping its sibling files in place. Arrow keys advance through eight slides and two code reveals. The demo is self-contained; it does not use CDNs or remotely hosted fonts.
+Open [the Signal demo](skills/reveal-deck/examples/signal-demo/index.html) in a browser, keeping its sibling files in place. Arrow keys advance through 22 slides, including count-up metrics and a twelve-step year atlas. The demo is self-contained; it does not use CDNs or remotely hosted fonts.
 
 For a localhost preview and the separate speaker-notes window:
 
@@ -50,7 +50,7 @@ Runtime dependencies and fonts are checked into `assets/vendor/`, together with 
 
 Use [bento-report](skills/bento-report/SKILL.md) with documents, files, notes or a prompt to create weekly, monthly or quarterly reports and feature announcements. Its 20 components cover headline metrics, trends, targets, comparisons, delivery and project health, scorecards, roadmaps, risks, workflow illustrations, heatmaps and waterfalls, alongside the original timelines, tasks, tables and feature tiles. The skill asks about the report’s purpose, analyzes data availability, and recommends suitable visuals before rendering.
 
-Two themes are included: **Orchard** (vivid gradient tiles with Geist) and **Signal** (black-and-white tiles, JetBrains Mono, thin lines and inverted panels). Subtle wire-grid and dotted-grid animations respect reduced motion and print; use `--static` for a motion-free SVG. Each SVG embeds its font, license and curated source references; no runtime packages or network requests are needed. Some non-browser applications may substitute fonts, so inspect the intended destination.
+Four themes are included: **Orchard** (vivid gradient tiles with Geist) and **Signal** (black-and-white tiles, JetBrains Mono, thin lines and inverted panels). Folio adds warm editorial typography and Blueprint adds navy/cyan construction grids. Subtle wire-grid and dotted-grid animations respect reduced motion and print; use `--static` for a motion-free SVG. Each SVG embeds its font, license and curated source references; no runtime packages or network requests are needed. Some non-browser applications may substitute fonts, so inspect the intended destination.
 
 > Use $bento-report to turn these release notes and project updates into a November report. Use the Signal theme and highlight shipped features, blockers and December priorities.
 
@@ -90,3 +90,19 @@ See [the demo review](skills/reveal-deck/examples/REVIEW.md) for completed brows
 Reporting samples: [monthly Orchard](skills/bento-report/examples/monthly-status-orchard.svg), [monthly Signal](skills/bento-report/examples/monthly-status-signal.svg), [quarterly Orchard](skills/bento-report/examples/quarterly-review-orchard.svg), [quarterly Signal](skills/bento-report/examples/quarterly-review-signal.svg), and [preview comparison](skills/bento-report/examples/reporting-comparison.jpg). Editable sources: [monthly JSON](skills/bento-report/examples/monthly-status.json) and [quarterly JSON](skills/bento-report/examples/quarterly-review.json). See [report planning](skills/bento-report/references/report-planning.md) and [visual schemas](skills/bento-report/references/report-visuals.md) for recommendations and data requirements.
 
 Interactive bento examples: [Orchard detail zoom](skills/bento-report/examples/interactive-orchard.html), [Signal detail zoom](skills/bento-report/examples/interactive-signal.html), and [editable detail data](skills/bento-report/examples/interactive-report.json). Use `--interactive` with an HTML output path; see [detail-view guidance](skills/bento-report/references/interactive-details.md).
+
+## Matching deck and report styles
+
+Use `--theme folio` or `--theme blueprint` with either generator. Each skill ships its own assets and works independently offline. Both families support the existing motion components and report detail viewer.
+
+| Style | Character | Deck | Report | Detail viewer |
+| --- | --- | --- | --- | --- |
+| Folio | Ivory, charcoal, terracotta; editorial Geist typography | [Five-slide demo](skills/reveal-deck/examples/folio-demo/index.html) | [Quarterly SVG](skills/bento-report/examples/quarterly-review-folio.svg) | [Interactive HTML](skills/bento-report/examples/interactive-folio.html) |
+| Blueprint | Navy, cyan, fine grids; JetBrains Mono | [Five-slide demo](skills/reveal-deck/examples/blueprint-demo/index.html) | [Quarterly SVG](skills/bento-report/examples/quarterly-review-blueprint.svg) | [Interactive HTML](skills/bento-report/examples/interactive-blueprint.html) |
+
+[Visual comparison](skills/reveal-deck/examples/paired-previews/theme-comparison.jpg). The two reports use the same fictional quarterly dataset, so the styling can be compared directly. See the [deck theme guidance](skills/reveal-deck/references/themes.md) and [report style guidance](skills/bento-report/references/styles.md) for recommended use.
+
+```sh
+python3 skills/reveal-deck/scripts/create_deck.py ./folio-deck --theme folio --slides skills/reveal-deck/examples/folio-slides.html
+python3 skills/bento-report/scripts/render_report.py skills/bento-report/examples/quarterly-review.json ./blueprint-report.svg --theme blueprint
+```

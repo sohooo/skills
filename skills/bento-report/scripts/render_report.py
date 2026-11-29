@@ -324,6 +324,13 @@ def decorate(defs, group, c, theme, width, height, motion):
         for x in range(int(width*.70),int(width)+20,18):
             for y in range(12,int(height),18):
                 el(dots,'circle',cx=x,cy=y,r='.85',fill=theme['ink'])
+    elif motif=='grid':
+        # Low-contrast construction lines never encode values or replace chart axes.
+        grid=el(art,'g',opacity='.07')
+        for x in range(20,int(width),32):
+            el(grid,'line',x1=x,y1=0,x2=x,y2=height,stroke=theme['ink'],stroke_width='.8')
+        for y in range(20,int(height),32):
+            el(grid,'line',x1=0,y1=y,x2=width,y2=y,stroke=theme['ink'],stroke_width='.8')
     elif motif=='rings':
         for r in (55,80,105,130):
             el(art,'circle',cx=width-15,cy=height-10,r=r,fill='none',stroke=theme['ink'],stroke_width='1',opacity='.12')

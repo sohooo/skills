@@ -1,6 +1,6 @@
 # Themes
 
-A theme is a directory under `assets/themes/<name>/`, containing `theme.css` and `theme.json`. The generator discovers these directories; no registry code needs changing. It copies the selected theme and the complete vendor bundle into each deck. Only Signal is included in this first version.
+A theme is a directory under `assets/themes/<name>/`, containing `theme.css` and `theme.json`. The generator discovers these directories; no registry code needs changing. It copies the selected theme and the complete vendor bundle into each deck. Included themes are Signal, Folio and Blueprint. Folio and Blueprint have matching bento-report styles with the same names and base palette tokens.
 
 ## Signal
 
@@ -14,7 +14,7 @@ Inspired by the composition and pacing of [Vercel's SHIP SF Opening Keynote](htt
 - Rhythm: alternate title posters, isolated objects, systems, detail views, light interludes, large numerals and quiet conclusions. A connected scene may keep its layout for continuity; do not force a new layout on every animation state.
 - Motion: 750 ms Auto-Animate, ease out. Match semantically persistent objects explicitly. Fade between unrelated scenes. Avoid perpetual motion, bouncing, or animation that makes the presenter wait unnecessarily.
 
-The eight-slide demo shows one possible narrative, not a fixed deck length. Its code is illustrative and its zero refers specifically to network dependencies during viewing.
+The Signal demo shows one possible narrative, not a fixed deck length. Its code is illustrative and its zero refers specifically to network dependencies during viewing.
 
 ## Theme contract
 
@@ -40,3 +40,22 @@ The runtime uses canvas, fonts and animation settings. Background fields describ
 Preserve the starter's shared class meanings (`positioned`, `eyebrow`, `caption`, `muted`, `accent`, `node`, `connector`, `light`) if the new theme should style existing compositions. Theme-specific compositions can introduce additional classes. Swapping CSS alone cannot guarantee that every custom composition fits a different font or canvas: review and adapt the content when switching themes.
 
 Keep deck-specific changes in `deck.css`. To add a reusable theme, create its directory, vendor any new fonts with licenses and checksums, add its guidance here, and verify a generated example. Do not create unused theme variants in advance.
+
+
+## Folio — warm editorial
+
+Choose `--theme folio` for strategy, research, product narratives and leadership updates that benefit from a calmer paper-like setting. Ivory `#f6f1e8`, charcoal `#292620` and terracotta `#a34127` match the Folio bento palette. Geist headlines and body copy provide an editorial voice; JetBrains Mono remains on labels, code and animated numerals. Fine warm rules, modest 8 px corners and the circular `.brand-mark` distinguish this family. Keep surfaces flat and give evidence generous whitespace.
+
+The default canvas is light. `.light` is a slightly brighter paper interlude (`data-background-color="#fffdf8"`), not an automatic inversion. For a dark contrast scene, use `.contrast` and an explicit `data-background-color="#292620"`; inspect any custom diagrams against that background. `examples/folio-demo/` includes five portable demonstration slides.
+
+## Blueprint — technical drawing board
+
+Choose `--theme blueprint` for engineering, architecture, infrastructure and technical roadmap communication. Navy `#091b2d`, pale ink `#e4f4ff` and cyan `#72e0ef` match the Blueprint bento palette. JetBrains Mono leads headlines, prose, code and figures. Fine construction grids, sharp 3 px corners and outlined rectangular marks make it visibly distinct from monochrome Signal. Limit grids to `.brand-frame` or intentional diagram surfaces; do not put dense patterns behind charts or small labels.
+
+For light interludes use `.light` with `data-background-color="#e4f4ff"`; this switches text to dark navy. `examples/blueprint-demo/` demonstrates opening typography, Auto-Animate, code, count-up metrics and a timed year review.
+
+## Coordinating formats
+
+Use the same theme name for the deck and bento report. Their shared `background`, `surface`, `ink`, `muted`, `line` and `accent` values are tested for agreement (`theme.json` records the deck's `brand` palette). Composition remains format-specific: a report uses denser tiles while a keynote uses large, sparse scenes. Both skills retain their own theme and font assets; neither depends on the other's installation.
+
+The new CSS files retain all existing component classes, including yearly timelines and dense atlases. Their shared component rules are self-contained copies; when changing a common component, update all three themes and check the examples. The five-slide source fragments beside the demos can be reused with `create_deck.py --slides`. Swapping a theme never rewrites hardcoded colors in authored slide markup; adjust those to the new theme's documented palette.
