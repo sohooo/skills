@@ -1,5 +1,7 @@
 """Optional, self-contained HTML detail viewer for native SVG reports."""
 from copy import deepcopy
+from editorial import tile_theme
+from reading_view import render_reading
 from html import escape
 import json
 from pathlib import Path
@@ -16,6 +18,8 @@ def validate_details(data):
         if detail is None: continue
         if not isinstance(detail,dict) or not isinstance(detail.get('body'),str) or not detail['body'].strip():
             raise ValueError('details requires a nonempty body')
+        if detail.get('mode','visual') not in ('visual','focus'): raise ValueError('Detail mode must be visual or focus')
+        if detail.get('mode') == 'focus' and (not isinstance(detail.get('anchor'),str) or not detail['anchor'].strip()): raise ValueError('Focus details require a concise anchor')
         if 'title' in detail and (not isinstance(detail['title'],str) or not detail['title'].strip()): raise ValueError('Detail title must be text')
         if 'sources' in detail and (not isinstance(detail['sources'],list) or not detail['sources'] or not set(detail['sources'])<=source_ids): raise ValueError('Details must reference declared sources')
         if not isinstance(detail.get('items',[]),list): raise ValueError('Detail items must be a list')
@@ -40,7 +44,7 @@ def render_html(data,theme,svg):
         return ';'.join('--'+k+':'+str(v) for k,v in values.items())
     for c in data['cards']:
         if not c.get('details'):continue
-        d=c['details'];id=c['id'];tile=dict(t);tile.update(t.get('tiles',{}).get(c['type'],{}))
+        d=c['details'];id=c['id'];tile=tile_theme(t,c)
         group=root.find(f"{NS}g[@id='card-{id}']")
         _,_,cw,ch=map(float,group.get('data-card-box').split())
         xy=group.get('transform').removeprefix('translate(').removesuffix(')').split();x,y=map(float,xy)
@@ -64,13 +68,17 @@ def render_html(data,theme,svg):
         copy_html=f'<div class="detail-copy"><p class="detail-kicker">{escape(data["period"])} / Further detail</p><h2 id="detail-heading-{id}">{escape(d.get("title",c["title"]))}</h2><div class="detail-body">{escape(d["body"])}</div><div class="detail-items">{rows}</div><div class="detail-sources">Sources<br>{sources}</div></div>'
         preview_attrs=' tabindex="0" role="region" aria-label="Scrollable diagram preview"' if cw/ch>2 else ''
         preview_hint='<p class="diagram-hint">Scroll diagram sideways ↔</p>' if cw/ch>2 else ''
-        templates.append(f'<template id="detail-{id}" data-wide="{str(cw/ch>2).lower()}"><div class="detail-preview"{preview_attrs}>'+preview_hint+ET.tostring(preview,encoding='unicode')+'</div>'+copy_html+'</template>')
+        focus = d.get('mode') == 'focus'
+        preview_html = ('<div class="detail-preview focus-anchor"><p>'+escape(c['title'])+'</p><strong>'+escape(d['anchor'])+'</strong></div>') if focus else ('<div class="detail-preview"'+preview_attrs+'>'+preview_hint+ET.tostring(preview,encoding='unicode')+'</div>')
+        templates.append(f'<template id="detail-{id}" data-wide="{str(focus or cw/ch>2).lower()}">'+preview_html+copy_html+'</template>')
         appendices.append('<section class="detail-record">'+copy_html.replace('id="detail-heading-'+id+'"','id="print-heading-'+id+'"')+'</section>')
+    reading = render_reading(data,t,tokens,tile_theme) if data.get('reading_view') else ''
+    switch = '<input class="reading-toggle" type="checkbox" id="reading-toggle"><label class="reading-label" for="reading-toggle">Reading view</label>' if reading else ''
     css=(ROOT/'assets/interactive/viewer.css').read_text();js=(ROOT/'assets/interactive/viewer.js').read_text()
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(data['title'])}</title><style>{base_style}\n{css}</style></head>
 <body style="{escape(tokens(t),quote=True)}" data-motion="{escape(data.get('motion','subtle'),quote=True)}">
-<main><div class="viewer-help">Select a tile marked “View details” to explore. Press Escape to return.</div><div class="report">{ET.tostring(root,encoding='unicode')}{''.join(buttons)}</div>{''.join(appendices)}</main>
+<main class="{'has-reading' if reading else ''}">{switch}<div class="viewer-help">Select a tile marked “View details” to explore. Press Escape to return.</div><div class="report">{ET.tostring(root,encoding='unicode')}{''.join(buttons)}</div>{reading}{''.join(appendices)}</main>
 {''.join(templates)}
 <dialog aria-modal="true"><button class="close-detail" aria-label="Close details" autofocus>×</button><div class="detail-layout"></div><div class="detail-footer"><button class="more-details" type="button">More details ↓</button><span class="details-end" hidden>All details shown</span></div></dialog>
 <noscript><style>.detail-record{{display:block;padding:24px}}.detail-trigger,.viewer-help{{display:none}}</style><p>Interactive zoom needs JavaScript. All details are included below the report.</p></noscript>

@@ -17,7 +17,20 @@ Example request:
 
 > Use $reveal-deck to turn this content into a 10-minute keynote using the Signal theme. Keep all assets local and include speaker notes.
 
-## Try the demo
+## Start with the flagship
+
+A six-slide product story and a five-tile report demonstrate a focused narrative: a workflow change, its evidence, and the decision required next. Both use explicitly fictional pilot data.
+
+| Style | Keynote | Report with responsive reading and details | Editable SVG |
+| --- | --- | --- | --- |
+| Folio | [Open deck](skills/reveal-deck/examples/flagship-folio/index.html) | [Open report](skills/bento-report/examples/flagship-folio.html) | [SVG](skills/bento-report/examples/flagship-folio.svg) |
+| Blueprint | [Open deck](skills/reveal-deck/examples/flagship-blueprint/index.html) | [Open report](skills/bento-report/examples/flagship-blueprint.html) | [SVG](skills/bento-report/examples/flagship-blueprint.svg) |
+
+[See the visual comparison](skills/reveal-deck/examples/flagship-previews/comparison.jpg).
+
+One [slide source](skills/reveal-deck/examples/flagship-slides.html) drives the deck variants; one [report source](skills/bento-report/examples/flagship.json) drives the reports. See [art direction](skills/reveal-deck/references/art-direction.md) and [editorial layouts](skills/bento-report/references/editorial-layout.md).
+
+## Component catalog
 
 Open [the Signal demo](skills/reveal-deck/examples/signal-demo/index.html) in a browser, keeping its sibling files in place. Arrow keys advance through 22 slides, including count-up metrics and a twelve-step year atlas. The demo is self-contained; it does not use CDNs or remotely hosted fonts.
 
@@ -38,7 +51,7 @@ python3 skills/reveal-deck/scripts/create_deck.py ./my-deck --title 'My presenta
 python3 skills/reveal-deck/scripts/validate_deck.py ./my-deck
 ```
 
-Edit the generated `index.html` and `deck.css`, or pass `--slides path/to/slides.html` with authored slide sections. The generator refuses to overwrite existing output. Copy or ZIP the whole generated folder to share it.
+Edit the generated `index.html` and `deck.css`, or pass `--slides path/to/slides.html` with authored slide sections. The generator refuses to overwrite existing output by default; explicit `--replace --slides` supports marked generated decks while retaining custom assets. Copy or ZIP the whole generated folder to share it.
 
 ## Themes and dependencies
 
@@ -103,6 +116,22 @@ Use `--theme folio` or `--theme blueprint` with either generator. Each skill shi
 [Visual comparison](skills/reveal-deck/examples/paired-previews/theme-comparison.jpg). The two reports use the same fictional quarterly dataset, so the styling can be compared directly. See the [deck theme guidance](skills/reveal-deck/references/themes.md) and [report style guidance](skills/bento-report/references/styles.md) for recommended use.
 
 ```sh
-python3 skills/reveal-deck/scripts/create_deck.py ./folio-deck --theme folio --slides skills/reveal-deck/examples/folio-slides.html
+python3 skills/reveal-deck/scripts/build_theme_demo.py ./folio-deck --theme folio
 python3 skills/bento-report/scripts/render_report.py skills/bento-report/examples/quarterly-review.json ./blueprint-report.svg --theme blueprint
+```
+
+## Brand identities and reliable delivery
+
+Browse the self-contained identity sheets for [Folio](skills/bento-report/assets/brand/folio.html), [Blueprint](skills/bento-report/assets/brand/blueprint.html), [Signal](skills/bento-report/assets/brand/signal.html), and [Orchard](skills/bento-report/assets/brand/orchard.html). Each brings typography, palette, metrics, timelines, tasks, tables and motion together. Orchard is report-only; the other identities also ship inside the deck skill. [Saved previews](brand-previews/) provide a quick visual reference.
+
+Both skills include browser preflight and delivery packaging with artifact-bound QA records: [deck quality workflow](skills/reveal-deck/references/quality.md) and [report quality workflow](skills/bento-report/references/quality.md). Reports also support stable-ID revision reviews and versioned input contracts. The [evaluation harness](evaluations/README.md) provides six realistic authoring tasks with explicit editorial rubrics; it does not claim an independent agent benchmark has been completed.
+
+Check generated tooling and identity sheets for drift:
+
+```sh
+python3 scripts/sync_quality_tools.py --check
+python3 scripts/build_brand_identity.py --check
+node tests/test_preflight.cjs
+node tests/test_detail_viewer.cjs
+node tests/test_deck_motion.cjs
 ```

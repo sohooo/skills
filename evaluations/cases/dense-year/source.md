@@ -1,0 +1,1 @@
+The CSV is the authoritative event list. March is deliberately dense. All events are fictional. Audience: team retrospective. The task is to explain the year clearly without deleting events or shrinking titles into unreadable captions.

@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "name": "signal",
   "label": "Signal",
   "font": "JetBrains Mono",

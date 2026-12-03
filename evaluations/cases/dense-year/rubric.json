@@ -1,0 +1,23 @@
+{
+  "id": "dense-year",
+  "skill": "reveal-deck",
+  "criteria": [
+    {
+      "id": "retention",
+      "requirement": "Preserves all 30 event titles, subtitles and dates."
+    },
+    {
+      "id": "capacity",
+      "requirement": "Handles March overflow explicitly using additional detail rather than forcing the three-item atlas limit."
+    },
+    {
+      "id": "control",
+      "requirement": "Supports deliberate monthly stepping with a completed review state."
+    },
+    {
+      "id": "legibility",
+      "requirement": "The dense month stays readable in the actual browser output."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}

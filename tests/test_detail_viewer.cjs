@@ -45,6 +45,10 @@ function setup(reduced=false, staticMode=false) {
     r.more.events.click();assert.equal(r.content.lastScroll.behavior,'instant');
     await r.close.events.click();assert.equal(r.animations.length,0);assert.equal(r.modal.open,false);
   }
+  const resized=setup();resized.buttons[0].events.click();
+  resized.buttons[0].getBoundingClientRect=()=>({left:0,top:0,width:0,height:0});
+  resized.buttons[1].dataset.detail=resized.buttons[0].dataset.detail;
+  await resized.close.events.click();assert.equal(resized.focused(),resized.buttons[1]);
   const short=setup();short.content.scrollHeight=100;short.buttons[0].events.click();assert.equal(short.more.hidden,true);
   console.log('Detail viewer checks passed: scroll reset, overflow cues, focus restoration, repeated opens, reduced and static motion.');
 })().catch(error=>{console.error(error);process.exitCode=1});

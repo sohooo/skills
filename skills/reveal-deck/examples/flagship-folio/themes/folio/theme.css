@@ -1,0 +1,21 @@
+/* Shared components load first; this file owns the theme identity. */
+/* Folio: editorial paper, ink and terracotta. Shared components remain portable. */
+:root{--paper:#f6f1e8;--ink:#292620;--accent:#a34127;--accent-text:#a34127;--muted:#6b6158;--rule:#cbbfb0;--r-background-color:var(--paper);--r-main-color:var(--ink);--r-heading-font:var(--sans);--r-heading-color:var(--ink)}
+body.reveal-viewport{background:var(--paper)}.reveal{color:var(--ink)}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--sans);color:inherit;letter-spacing:-.055em}
+.reveal .eyebrow{letter-spacing:.13em}.reveal .node{border-radius:8px}.reveal .node.active{background:var(--accent);color:#fffdf8}
+.reveal .node.detail{background:#efe4d4;border-color:#a34127}.reveal pre code{color:var(--ink)}.reveal .code-string{color:#46614b}
+.reveal .light{color:#292620;--muted:#6b6158;--rule:#cbbfb0;--accent-text:#a34127}.reveal .light h1,.reveal .light h2,.reveal .light h3{color:#292620}
+.reveal .file-layer{border-color:#cbbfb0;background:#fffdf8;color:#292620}.reveal .file-layer:first-child{background:#a34127;color:#fffdf8}
+.reveal .atlas-month.is-current{background:#a3412709}.reveal .brand-mark{border-radius:50%;background:#a34127}.reveal .brand-frame{border:1px solid #cbbfb0;background:#efe4d4;border-radius:8px}
+.reveal .contrast{color:#fff5e6;--muted:#d8c8b3;--rule:#6e5d4b;--accent-text:#f4b797}.reveal .contrast h1,.reveal .contrast h2,.reveal .contrast h3{color:inherit}
+/* Editorial composition: marginal labels and asymmetrical evidence spreads. */
+.reveal .scene-kicker { width: 260px; font-size: 16px; }
+.reveal .poster h1 { left: 360px; top: 210px; font-size: 118px; }
+.reveal .poster .scene-deck { left: 365px; top: 560px; }
+.reveal .poster-art { left: 100px; right: auto; top: 590px; gap: 8px; }
+.reveal .poster-art span { width: 54px; height: 54px; border-radius: 50%; }
+.reveal .result-number { left: 70px; top: 210px; font-family: var(--sans); font-size: 540px; }
+.reveal .result-copy { left: 650px; top: 290px; border-left: 1px solid var(--rule); padding-left: 75px; }
+.reveal .flow-node { border-radius: 8px; }
+.reveal .adoption-stat strong { font-family: var(--sans); }

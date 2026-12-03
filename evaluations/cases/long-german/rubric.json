@@ -1,0 +1,23 @@
+{
+  "id": "long-german",
+  "skill": "bento-report",
+  "criteria": [
+    {
+      "id": "language",
+      "requirement": "Uses fluent German and preserves important names and meaning."
+    },
+    {
+      "id": "fit",
+      "requirement": "Long words fit without clipping or tiny essential text."
+    },
+    {
+      "id": "accuracy",
+      "requirement": "Does not invent completion percentages."
+    },
+    {
+      "id": "decision",
+      "requirement": "The approval, owner and date are visible."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}

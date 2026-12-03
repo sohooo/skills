@@ -1,0 +1,108 @@
+@font-face{font-family:JetBrains Mono;src:url('../vendor/jetbrains-mono/JetBrainsMono-Regular.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:JetBrains Mono;src:url('../vendor/jetbrains-mono/JetBrainsMono-Medium.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:Geist;src:url('../vendor/geist/Geist-Regular.woff2') format('woff2');font-weight:400;font-display:block}
+@font-face{font-family:Geist;src:url('../vendor/geist/Geist-Medium.woff2') format('woff2');font-weight:500;font-display:block}
+:root{--paper:#f1f0e9;--ink:#111216;--accent:#2463eb;--accent-text:#759bff;--muted:#a6a7ad;--rule:#45464e;--mono:'JetBrains Mono',monospace;--sans:Geist,sans-serif;--r-background-color:var(--ink);--r-main-color:var(--paper);--r-main-font:var(--sans);--r-main-font-size:32px;--r-heading-font:var(--mono);--r-heading-color:var(--paper);--r-link-color:var(--accent-text);--r-selection-background-color:var(--accent)}
+body.reveal-viewport{background:var(--ink)}
+.reveal{font-family:var(--sans);color:var(--paper);font-weight:400}
+.reveal .slides{text-align:left}
+.reveal .slides section{height:900px;padding:0;box-sizing:border-box}
+.reveal h1,.reveal h2,.reveal h3,.reveal p,.reveal pre,.reveal figure{margin:0;font-weight:400;line-height:1.1;letter-spacing:-.045em;text-transform:none}
+.reveal h1,.reveal h2,.reveal h3{font-family:var(--mono)}
+.reveal h1{font-size:132px}.reveal h2{font-size:76px}.reveal h3{font-size:42px}
+.reveal p{font-size:32px;line-height:1.4;letter-spacing:-.015em}
+.reveal .eyebrow,.reveal .caption{font:400 20px/1.4 var(--mono);letter-spacing:0}
+.reveal .eyebrow{text-transform:uppercase;letter-spacing:.08em}
+.reveal .muted{color:var(--muted)}
+.reveal .accent{color:var(--accent-text)}
+.reveal .positioned{position:absolute;box-sizing:border-box}
+.reveal .rule{height:1px;background:var(--rule)}
+.reveal .node{border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font:400 30px/1.2 var(--mono);letter-spacing:-.035em;box-sizing:border-box}
+.reveal .node.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.reveal .node .node-label{font:400 28px/1.2 var(--mono);letter-spacing:-.02em}
+.reveal .connector{height:1px;background:var(--rule)}
+.reveal .connector:after{content:'';position:absolute;right:0;top:-5px;width:10px;height:10px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg)}
+.reveal .node.detail{display:block;padding:34px 44px;background:#171c2b;border:1px solid var(--accent-text)}
+.reveal pre{box-shadow:none;width:auto;white-space:pre-wrap;tab-size:2;font:400 35px/1.7 var(--mono);letter-spacing:-.025em}
+.reveal pre code{padding:0;background:none;max-height:none;overflow:visible;font:inherit;color:var(--paper)}
+.reveal .code-key{color:var(--accent-text)}
+.reveal .code-string{color:#b1d2bd}
+.reveal .light{color:var(--ink);--muted:#60626b;--rule:#b2b3bb;--accent-text:#245ad3}
+.reveal .light h1,.reveal .light h2,.reveal .light h3{color:var(--ink)}
+.reveal .file-layer{position:absolute;width:570px;height:130px;border:1px solid #8c8e96;background:var(--paper);display:flex;align-items:center;gap:26px;padding:0 38px;box-sizing:border-box;font:400 27px var(--mono)}
+.reveal .file-layer .file-icon{width:28px;height:36px;border:1.5px solid currentColor;display:block;position:relative}
+.reveal .file-layer .file-icon:after{content:'';position:absolute;left:6px;right:6px;top:12px;border-top:1px solid currentColor;box-shadow:0 6px currentColor}
+.reveal .file-layer:first-child{background:var(--accent);color:#fff;border-color:var(--accent)}
+.reveal .controls{color:var(--accent-text);right:24px;bottom:22px}
+.reveal .progress{height:2px;color:var(--accent-text)}
+.reveal .slide-number{font:14px var(--mono);background:none;color:var(--muted);left:25px;right:auto;bottom:25px}
+.reveal a{color:var(--accent-text)}
+.reveal :focus-visible{outline:3px solid var(--accent-text);outline-offset:6px}
+.reveal .fragment.visible{will-change:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.reveal .fragment{opacity:1!important;visibility:visible!important;transform:none!important}.reveal .controls,.reveal .progress,.reveal .slide-number{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Signature data motion: tabular figures and a calendar rail. */
+.reveal [data-count-to]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.reveal .year-events{position:absolute;left:100px;right:100px;top:300px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.reveal .year-event{border-top:1px solid var(--accent-text);padding-top:24px;transition:opacity .2s ease,transform .2s ease}
+.reveal .year-event time{display:block;font:20px var(--mono);color:var(--accent-text);margin-bottom:22px}
+.reveal .year-event h3{font-size:30px;line-height:1.25;letter-spacing:-.035em}
+.reveal .year-event p{font-size:24px;margin-top:20px;color:var(--muted)}
+.reveal .year-event-pending{opacity:0;visibility:hidden;transform:translateY(12px)}
+.reveal .year-rail{position:absolute;left:100px;right:100px;bottom:100px}
+.reveal .year-labels{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;font:22px var(--mono)}
+.reveal .year-current{font-size:48px;color:var(--accent-text);font-variant-numeric:tabular-nums;min-width:7ch;text-align:center}
+.reveal .year-bar{height:24px;background:var(--rule);overflow:hidden}
+.reveal .year-bar-fill{height:100%;background:var(--accent-text);transform-origin:left;transform:scaleX(1)}
+
+
+/* Dense year atlas: six columns, two rows, explicit month/date grouping. */
+.reveal .year-atlas{position:absolute;left:80px;right:80px;top:185px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 20px}
+.reveal .atlas-month{height:254px;border-top:2px solid var(--rule);padding-top:12px;box-sizing:border-box}
+.reveal .atlas-month.is-current{border-color:var(--accent-text);background:linear-gradient(180deg,#759bff12,transparent)}
+.reveal .atlas-month-label{display:flex;justify-content:space-between;font:20px var(--mono);color:var(--muted);margin-bottom:17px}
+.reveal .is-current .atlas-month-label{color:var(--accent-text)}
+.reveal .atlas-entry{position:relative;padding-left:35px;margin-bottom:13px;min-height:48px;transition:opacity .25s ease,transform .25s ease}
+.reveal .atlas-entry time{position:absolute;left:0;top:2px;font:15px var(--mono);color:var(--accent-text)}
+.reveal .atlas-entry h3{font:500 20px/1.2 var(--sans);letter-spacing:-.02em}
+.reveal .atlas-entry p{font:400 16px/1.25 var(--sans);letter-spacing:0;color:var(--muted);margin-top:4px}
+.reveal .atlas-rail{left:80px;right:80px;bottom:75px}
+.reveal .atlas-rail .year-labels{margin-bottom:12px;font-size:18px}
+.reveal .atlas-rail .year-current{font-size:30px}
+.reveal .atlas-rail .year-bar{height:18px;position:relative}
+.reveal .atlas-month-ticks{position:relative;height:24px;margin-top:10px;font:14px var(--mono);color:var(--muted)}
+.reveal .atlas-month-ticks span{position:absolute;border-left:1px solid var(--rule);padding-left:5px}
+
+/* Narrative compositions: semantic scene classes, no inline coordinates needed. */
+.reveal .scene { padding: 90px 100px; }
+.reveal .scene-kicker { position: absolute; left: 100px; top: 90px; font: 400 18px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.reveal .scene h1 { position: absolute; left: 100px; top: 240px; font-size: 112px; max-width: 1200px; }
+.reveal .scene h2 { position: absolute; left: 100px; top: 175px; font-size: 76px; max-width: 1370px; }
+.reveal .scene-deck { position: absolute; left: 100px; top: 625px; font-size: 32px; color: var(--muted); }
+.reveal .scene-foot { position: absolute; left: 100px; right: 100px; bottom: 65px; padding-top: 20px; border-top: 1px solid var(--rule); font: 400 17px/1.4 var(--mono); color: var(--muted); letter-spacing: 0; }
+.reveal .poster-art { position: absolute; right: 100px; top: 560px; display: flex; gap: 14px; }
+.reveal .poster-art span { width: 80px; height: 80px; border: 1px solid var(--rule); }
+.reveal .poster-art span:nth-child(2) { background: var(--accent); border-color: var(--accent); }
+.reveal .flow-node { position: absolute; top: 405px; width: 280px; height: 175px; border: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; font: 30px var(--mono); }
+.reveal .flow-node small { font: 20px/1.4 var(--sans); text-align: center; color: var(--muted); }
+.reveal .draft { left: 100px; }.reveal .review { left: 660px; }.reveal .publish { left: 1220px; }
+.reveal .flow-link { position: absolute; top: 492px; height: 1px; width: 220px; background: var(--rule); }
+.reveal .flow-link.first { left: 410px; }.reveal .flow-link.last { left: 970px; }
+.reveal .resolved .review { left: 590px; width: 420px; background: var(--accent); color: white; border-color: var(--accent); }
+.reveal .resolved .review small { color: inherit; }
+.reveal .resolved .flow-link { width: 150px; }.reveal .resolved .flow-link.last { left: 1040px; }
+.reveal .result-number { position: absolute; top: 230px; left: 80px; font: 400 470px/.95 var(--mono); letter-spacing: -.08em; }
+.reveal .result-copy { position: absolute; left: 760px; top: 290px; }
+.reveal .result-copy h2 { position: static; font-size: 84px; }
+.reveal .result-copy p { margin-top: 40px; color: var(--muted); }
+.reveal .adoption-stat { position: absolute; left: 100px; top: 390px; }
+.reveal .adoption-stat strong { font: 400 160px/1.2 var(--mono); letter-spacing: -.07em; }
+.reveal .adoption-stat strong span { color: var(--muted); font-size: 90px; }
+.reveal .adoption-stat p { margin-top: 12px; font-size: 24px; color: var(--muted); }
+.reveal .adoption-context { position: absolute; top: 400px; left: 930px; }
+.reveal .adoption-context p { margin-bottom: 25px; font-size: 28px; }
+.reveal .decision-rule { position: absolute; top: 430px; left: 100px; width: 1400px; height: 1px; background: var(--accent); }
+.reveal .decision-main { position: absolute; left: 100px; top: 470px; font-size: 42px; }
+.reveal .decision-meta { position: absolute; left: 100px; right: 100px; top: 620px; display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; }
+.reveal .decision-meta span { display: block; font: 18px var(--mono); color: var(--muted); margin-bottom: 16px; }

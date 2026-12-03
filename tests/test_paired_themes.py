@@ -12,6 +12,7 @@ sys.path.insert(0,str(BENTO/'scripts'));sys.path.insert(0,str(DECK/'scripts'))
 from render_report import render
 from render_interactive import render_html
 from validate_deck import validate
+from build_theme_demo import slides
 
 def luminance(hex):
     rgb=[int(hex[i:i+2],16)/255 for i in (1,3,5)]
@@ -44,7 +45,8 @@ class PairedThemeTests(unittest.TestCase):
             root=Path(directory)
             for name in ['folio','blueprint']:
                 out=root/name
-                result=subprocess.run([sys.executable,str(DECK/'scripts/create_deck.py'),str(out),'--theme',name,'--slides',str(DECK/f'examples/{name}-slides.html')],capture_output=True,text=True)
+                fragment=root/(name+'.html');fragment.write_text(slides(name))
+                result=subprocess.run([sys.executable,str(DECK/'scripts/create_deck.py'),str(out),'--theme',name,'--slides',str(fragment)],capture_output=True,text=True)
                 self.assertEqual(result.returncode,0,result.stderr)
                 moved=root/(name+' moved');out.rename(moved)
                 self.assertEqual(validate(moved),[])

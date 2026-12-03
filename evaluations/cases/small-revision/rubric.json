@@ -1,0 +1,23 @@
+{
+  "id": "small-revision",
+  "skill": "reveal-deck",
+  "criteria": [
+    {
+      "id": "scope",
+      "requirement": "Changes only the requested closing owner."
+    },
+    {
+      "id": "preservation",
+      "requirement": "Preserves custom CSS and the unrelated local file."
+    },
+    {
+      "id": "identity",
+      "requirement": "Keeps the theme, title and composition."
+    },
+    {
+      "id": "delivery",
+      "requirement": "Validates the edited deck and reports the narrow change."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}

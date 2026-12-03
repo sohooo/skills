@@ -1,0 +1,15 @@
+/* Shared components load first; this file owns the theme identity. */
+/* Blueprint: navy drawing board with restrained cyan construction marks. */
+:root{--paper:#e4f4ff;--ink:#091b2d;--accent:#146c85;--accent-text:#72e0ef;--muted:#a5bed1;--rule:#365368;--r-background-color:var(--ink);--r-heading-color:var(--paper)}
+body.reveal-viewport{background:#091b2d}.reveal{font-family:var(--mono)}.reveal h1,.reveal h2,.reveal h3{letter-spacing:-.05em}
+.reveal .node{border-color:#365368;border-radius:3px}.reveal .node.active{background:#146c85;color:#e4f4ff}.reveal .node.detail{background:#102a40;border-color:#72e0ef}.reveal .code-string{color:#9ee4c5}
+.reveal .light{color:#102a40;--muted:#35586d;--rule:#80bac5;--accent-text:#164c66}.reveal .light h1,.reveal .light h2,.reveal .light h3{color:#102a40}.reveal .light pre code{color:#102a40}
+.reveal .file-layer{border-color:#80bac5;background:#e4f4ff;color:#102a40}.reveal .file-layer:first-child{background:#146c85;color:#e4f4ff}
+.reveal .atlas-month.is-current{background:#72e0ef0a}.reveal .brand-mark{border:1px solid #72e0ef;background:#146c85}.reveal .brand-frame{border:1px solid #365368;background-color:#102a40;background-image:linear-gradient(#72e0ef12 1px,transparent 1px),linear-gradient(90deg,#72e0ef12 1px,transparent 1px);background-size:40px 40px}
+.reveal .contrast{color:#e4f4ff;--muted:#a5bed1;--rule:#365368;--accent-text:#72e0ef}
+/* Drawing-board composition: framed systems and precise annotation rails. */
+.reveal .poster-art { right: 120px; top: 580px; padding: 24px; border: 1px solid var(--rule); background-image: linear-gradient(#72e0ef12 1px,transparent 1px),linear-gradient(90deg,#72e0ef12 1px,transparent 1px); background-size: 20px 20px; }
+.reveal .system .flow-node { border-radius: 3px; border-top: 3px solid var(--accent-text); }
+.reveal .result-copy { left: 730px; top: 270px; border-top: 1px solid var(--accent-text); padding-top: 40px; }
+.reveal .result-copy h2 { font-size: 76px; }
+.reveal .decision-meta { border-left: 1px solid var(--rule); padding-left: 24px; }

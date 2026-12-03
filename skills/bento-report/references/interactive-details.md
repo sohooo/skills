@@ -48,3 +48,7 @@ Printing the HTML includes detail appendices after the report, even when a modal
 Check badge placement, origin-to-modal motion, long-content scrolling, Escape and backdrop dismissal, keyboard activation, focus restoration and a wide tile. Review both themes. Keep the HTML viewer optional: email attachments and illustration editors often need the static SVG or a raster preview instead.
 
 The dependency-free runtime regression checks run with `node tests/test_detail_viewer.cjs` from this repository. They exercise scroll reset, overflow cues, end-of-content focus handling, repeat opens, and static/reduced-motion behavior.
+
+## Focus panels and responsive reading
+
+For new evidence with a compact visual anchor, use `details.mode: "focus"` plus `details.anchor`. For mobile reading and print, enable `reading_view: true`. See [editorial-layout.md](editorial-layout.md) for the contract and `examples/flagship.json` for a complete example.

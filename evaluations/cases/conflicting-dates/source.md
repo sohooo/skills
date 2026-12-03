@@ -1,0 +1,1 @@
+Release notes dated 2026-11-20: export will launch December 1. Platform update dated 2026-11-27: retention review is still open; rollout date is not yet approved. Both refer to the same export rollout. No signed launch decision is supplied. Audience: product leads. Desired outcome: agree who resolves the rollout dependency.

@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Bento report v1",
+  "description": "Structural authoring contract. The renderer also enforces chart semantics, dates, totals and layout. Omitted schema_version is legacy v1.",
+  "required": [
+    "title",
+    "period",
+    "summary",
+    "sources",
+    "cards"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "preset": {
+      "enum": [
+        "screen",
+        "email",
+        "print"
+      ]
+    },
+    "motion": {
+      "enum": [
+        "subtle",
+        "off"
+      ]
+    },
+    "reading_view": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "sources"
+        ],
+        "properties": {
+          "schema_version": {
+            "type": "integer",
+            "const": 1
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "type": {
+            "enum": [
+              "hero",
+              "metric",
+              "timeline",
+              "tasks",
+              "table",
+              "projects",
+              "feature",
+              "callout",
+              "trend",
+              "target",
+              "comparison",
+              "health",
+              "delivery",
+              "roadmap",
+              "risks",
+              "scorecard",
+              "summary",
+              "workflow",
+              "heatmap",
+              "waterfall"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "lead",
+              "evidence",
+              "context",
+              "action"
+            ]
+          },
+          "grid": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 12
+              },
+              {
+                "type": "integer",
+                "minimum": 1
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "hero"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "stats"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "metric"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "value",
+                "label"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "timeline"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "tasks"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "table"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "columns",
+                "rows"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "projects"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "feature"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "body"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "callout"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "body"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "trend"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "current",
+                "previous",
+                "previous_period",
+                "unit",
+                "direction",
+                "series"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "target"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unit",
+                "actual",
+                "target",
+                "domain",
+                "direction"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "comparison"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unit",
+                "before",
+                "after",
+                "before_label",
+                "after_label",
+                "before_period",
+                "after_period"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "health"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "delivery"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "planned",
+                "delivered",
+                "unplanned",
+                "unit"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "roadmap"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "start",
+                "end",
+                "items",
+                "as_of"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "risks"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "scorecard"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "summary"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "items"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "workflow"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "before",
+                "after",
+                "outcome"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "heatmap"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rows",
+                "columns",
+                "unit",
+                "domain"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "waterfall"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "start",
+                "changes",
+                "end",
+                "unit",
+                "start_label",
+                "end_label"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

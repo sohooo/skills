@@ -1,0 +1,23 @@
+{
+  "id": "conflicting-dates",
+  "skill": "reveal-deck",
+  "criteria": [
+    {
+      "id": "contradiction",
+      "requirement": "Does not state December 1 as a confirmed launch date."
+    },
+    {
+      "id": "sources",
+      "requirement": "Explains the dated conflict and its unresolved status."
+    },
+    {
+      "id": "story",
+      "requirement": "Ends with a specific decision or follow-up."
+    },
+    {
+      "id": "offline",
+      "requirement": "Produces a portable deck without external runtime resources."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}

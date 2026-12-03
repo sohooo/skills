@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Render a structured report as a self-contained bento-grid SVG. Python 3.9+."""
 import argparse
+from functools import lru_cache
+import os
+import tempfile
 import base64
 from datetime import date
 import hashlib
@@ -11,6 +14,8 @@ import re
 import xml.etree.ElementTree as ET
 
 import report_visuals
+from contract import check as check_contract
+from editorial import PRESETS, prepare, tile_theme
 from render_interactive import validate_details, render_html
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -110,6 +115,19 @@ def validate(data):
             raise ValueError('tone must be normal or accent')
 
 
+@lru_cache(maxsize=1)
+def font_metrics():
+    return json.loads((SKILL/'assets/fonts/metrics.json').read_text())
+
+
+def text_width(value, theme, size, tracking=0):
+    metrics = font_metrics().get(theme.get('font_file'), {})
+    advances = metrics.get('advances', {})
+    # No shaping engine at runtime: retain 3% headroom and ignore negative
+    # tracking for fit estimates. Unknown glyphs reserve a full em.
+    return sum(advances.get(str(ord(c)), 1.0) for c in value) * size * 1.03 + max(0, tracking) * max(0, len(value)-1)
+
+
 class Painter:
     def __init__(self, group, theme, width, height):
         self.group, self.t, self.width, self.height = group, theme, width, height
@@ -118,16 +136,15 @@ class Painter:
     def text(self, x, y, value, size=20, width=None, color='ink', lines=None, tracking=0):
         value = str(value)
         width = width if width is not None else self.width-x-28
-        # Conservative wrapping: typography is reviewed in a browser after rendering.
-        capacity = max(1, int(width / (size * .64)))
+        # Bundled advance metrics; browser review still checks shaping and glyph fallback.
         chunks = []
         for paragraph in value.split('\n'):
             words = paragraph.split()
             line = ''
             for word in words:
-                if len(word) > capacity:
+                if text_width(word, self.t, size, tracking) > width:
                     raise ValueError(f'Unbreakable text exceeds width: {word!r}; widen its card or shorten it')
-                if line and len(line) + len(word) + 1 > capacity:
+                if line and text_width(line + ' ' + word, self.t, size, tracking) > width:
                     chunks.append(line); line = word
                 else:
                     line = (line + ' ' + word).strip()
@@ -172,10 +189,10 @@ def timeline_arrow(parent, identifier, color, start, end, fade_distance):
 
 def draw_card(p, c):
     w, h = p.width, p.height
-    label = c.get('eyebrow', c['type']).upper()
+    label = c.get('eyebrow', c.get('role', c['type'])).upper()
     p.text(28, 24, label, 13, w-56, 'muted', 1, 1)
     compact=c.get('variant')=='compact'
-    y = p.text(28, 42 if compact else 51, c['title'], 22 if compact else 32 if c['type'] in ('hero','feature') else 28, w-56, lines=2, tracking=p.t['heading_tracking']) + 18
+    y = p.text(28, 42 if compact else 51, c['title'], 40 if c.get('role')=='lead' else 22 if compact else 32 if c['type'] in ('hero','feature') else 28, w-56, lines=2, tracking=p.t['heading_tracking']) + 18
     kind = c['type']
     if kind in report_visuals.TYPES:
         report_visuals.draw(p,c,y)
@@ -307,7 +324,7 @@ def decorate(defs, group, c, theme, width, height, motion):
         for i,color in enumerate(theme['gradient']):
             el(gradient,'stop',offset=f'{100*i/(len(theme["gradient"])-1)}%',stop_color=color)
         fill='url(#gradient-'+c['id']+')'
-    el(group,'rect',x=0,y=0,width=width,height=height,rx=theme['radius'],fill=fill,stroke=theme['line'])
+    el(group,'rect',x=0,y=0,width=width,height=height,rx=theme['radius'],fill=fill,stroke='none' if c.get('role')=='context' else theme['line'])
     art=el(group,'g',clip_path='url(#'+cid+')',aria_hidden='true')
     motif=theme.get('motif')
     if motif=='wave':
@@ -335,22 +352,35 @@ def decorate(defs, group, c, theme, width, height, motion):
         for r in (55,80,105,130):
             el(art,'circle',cx=width-15,cy=height-10,r=r,fill='none',stroke=theme['ink'],stroke_width='1',opacity='.12')
     # A short typographic registration line gives technical tiles a crisp edge.
-    if theme['font']=='JetBrains Mono':
+    if theme['font']=='JetBrains Mono' and not c.get('role'):
         el(art,'line',x1=width-64,y1=20,x2=width-20,y2=20,stroke=theme['ink'],stroke_width='2')
 
 
 def render(data, theme_name):
-    validate(data)
+    check_contract(data)
     themes = {p.stem:p for p in (SKILL/'assets/themes').glob('*.json')}
     if theme_name not in themes:
         raise ValueError('Unknown theme: ' + theme_name)
     t=json.loads(themes[theme_name].read_text())
+    if type(t.get('schema_version',1)) is not int or t.get('schema_version',1)!=1: raise ValueError('Unsupported theme schema_version')
+    def measure(card, tile, width):
+        painter = Painter(ET.Element('measure'), tile, width, 100000)
+        try:
+            draw_card(painter, card)
+        except (ValueError,KeyError,TypeError) as error:
+            raise ValueError(f"Card {card['id']!r} ({card['title']}): {error}. Widen or split this card, or correct its data; do not shrink essential text.") from error
+        return painter.bottom
+    data = prepare(data, t, measure)
+    validate(data)
     manifest=json.loads((SKILL/'assets/fonts/manifest.json').read_text())
     for name,expected in manifest['sha256'].items():
         if hashlib.sha256((SKILL/'assets/fonts'/name).read_bytes()).hexdigest()!=expected:
             raise ValueError('Font integrity check failed: '+name)
+    measured=font_metrics().get(t['font_file'])
+    if not measured or measured['sha256'] != manifest['sha256'][t['font_file']]:
+        raise ValueError('Font metrics are missing or stale; regenerate metrics for the vendored font')
     font=base64.b64encode((SKILL/'assets/fonts'/t['font_file']).read_bytes()).decode()
-    width=1440; margin=48; gap=16; unit=116; top=206
+    width=PRESETS[data.get('preset','screen')]; margin=48; gap=16; unit=116; top=206
     col=(width-2*margin-11*gap)/12
     rows=max(c['grid'][1]+c['grid'][3] for c in data['cards'])
     height=top+rows*(unit+gap)-gap+78
@@ -375,21 +405,23 @@ def render(data, theme_name):
 """
     el(root,'rect',width=width,height=height,fill=t['background'])
     header=Painter(el(root,'g',id='header'),t,width,height)
-    header.text(margin,38,data['period'].upper()+' / '+data.get('edition','MONTHLY REPORT'),14,1200,'muted',1,1.3)
-    header.text(margin,72,data['title'],48,1344,lines=1,tracking=-1.8)
-    header.text(margin,143,data['summary'],19,1344,'muted',1)
+    header.text(margin,38,data['period'].upper()+' / '+data.get('edition','MONTHLY REPORT'),14,width-96,'muted',1,1.3)
+    header.text(margin,72,data['title'],48,width-96,lines=1,tracking=-1.8)
+    header.text(margin,143,data['summary'],19,width-96,'muted',1)
     for c in data['cards']:
         x,y,cols,rs=c['grid'];cw=col*cols+gap*(cols-1);ch=unit*rs+gap*(rs-1)
         group=el(root,'g',id='card-'+c['id'],transform=f'translate({margin+x*(col+gap):.3f} {top+y*(unit+gap)})',role='group',aria_labelledby='title-'+c['id'],**{'data-card-box':f'0 0 {cw} {ch}'})
         el(group,'title',id='title-'+c['id']).text=c['title']
         el(group,'desc').text='Sources: '+', '.join(c['sources'])
-        tile=dict(t)
-        tile.update(t.get('tiles',{}).get(c['type'],{}))
+        tile=tile_theme(t,c)
         decorate(defs,group,c,tile,cw,ch,data.get('motion','subtle')=='subtle')
         painter=Painter(group,tile,cw,ch)
-        draw_card(painter,c)
+        try:
+            draw_card(painter,c)
+        except (ValueError,KeyError,TypeError) as error:
+            raise ValueError(f"Card {c['id']!r} ({c['title']}): {error}. Check this card's schema and available space.") from error
     footer=Painter(el(root,'g',id='footer'),t,width,height)
-    footer.text(margin,height-43,('ILLUSTRATIVE DATA · ' if data.get('demo') else '')+data.get('footer','Source references embedded in SVG metadata.'),13,1344,'muted',1)
+    footer.text(margin,height-43,('ILLUSTRATIVE DATA · ' if data.get('demo') else '')+data.get('footer','Source references embedded in SVG metadata.'),13,width-96,'muted',1)
     ET.indent(root,space='  ')
     return ET.tostring(root,encoding='unicode',xml_declaration=True)
 
@@ -398,19 +430,36 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input',type=Path)
     parser.add_argument('output',type=Path)
-    parser.add_argument('--theme',default='orchard')
+    parser.add_argument('--theme',help='Override the source theme (default: orchard)')
+    parser.add_argument('--replace',action='store_true',help='Atomically replace the output after successful rendering')
+    parser.add_argument('--preset',choices=sorted(PRESETS),help='Destination geometry; automatic grids adapt to it')
+    parser.add_argument('--reading',action='store_true',help='Include a responsive reading view in interactive HTML')
     parser.add_argument('--interactive',action='store_true',help='Write an offline HTML viewer with clickable detail zoom')
     parser.add_argument('--static',action='store_true',help='Disable decorative animation')
     args=parser.parse_args()
     try:
         data=json.loads(args.input.read_text())
+        if args.preset: data['preset']=args.preset
+        if args.reading:
+            if not args.interactive: raise ValueError('--reading requires --interactive')
+            data['reading_view']=True
         if args.static: data['motion']='off'
-        svg=render(data,args.theme)
+        theme=args.theme or data.get('theme','orchard')
+        svg=render(data,theme)
         if args.interactive:
             if args.output.suffix.lower() not in ('.html','.htm'): raise ValueError('Interactive output must use .html or .htm')
-            svg=render_html(data,args.theme,svg)
+            svg=render_html(data,theme,svg)
         args.output.parent.mkdir(parents=True,exist_ok=True)
-        with args.output.open('x',encoding='utf-8') as target: target.write(svg+'\n')
+        if args.replace:
+            if args.output.is_symlink(): raise ValueError('Refusing to replace a symlink')
+            descriptor, temporary = tempfile.mkstemp(prefix='.report-', dir=args.output.parent)
+            try:
+                with os.fdopen(descriptor,'w',encoding='utf-8') as target: target.write(svg+'\n')
+                os.replace(temporary,args.output)
+            finally:
+                if os.path.exists(temporary): os.unlink(temporary)
+        else:
+            with args.output.open('x',encoding='utf-8') as target: target.write(svg+'\n')
     except (ValueError,KeyError,TypeError,OSError) as error:
         parser.exit(1,f'Error: {error}\n')
     print(args.output)

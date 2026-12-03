@@ -1,0 +1,163 @@
+{
+  "title": "A shorter path to release",
+  "period": "November 2026",
+  "edition": "Pilot review",
+  "summary": "Review is faster. Adoption is steady. Retention approval gates expansion.",
+  "demo": true,
+  "motion": "off",
+  "reading_view": true,
+  "footer": "Fictional pilot \u00b7 25 teams \u00b7 Illustrative results, not company data.",
+  "sources": [
+    {
+      "id": "pilot",
+      "label": "Fictional pilot review",
+      "locator": "November 2026; matched 25-team cohort"
+    }
+  ],
+  "cards": [
+    {
+      "id": "decision",
+      "type": "callout",
+      "role": "lead",
+      "eyebrow": "The decision",
+      "title": "Rollout waits on one decision.",
+      "body": "Approve the retention policy before expanding the shared-review workspace. The pilot can continue; wider rollout is gated.",
+      "footer": "Decision owner: Platform \u00b7 Due 05 December",
+      "details": {
+        "mode": "focus",
+        "anchor": "05 Dec \u00b7 Platform",
+        "title": "What needs a decision?",
+        "body": "Agree how long exported review records should be retained before onboarding more teams. This is a rollout dependency, not a claim that the pilot is unsafe.",
+        "items": [
+          {
+            "label": "Decision owner",
+            "value": "Platform",
+            "text": "Present a retention proposal for approval by 05 December."
+          },
+          {
+            "label": "Next milestone",
+            "value": "08 Dec",
+            "text": "Product sequences expansion after approval. If approval slips, keep the pilot scope unchanged."
+          }
+        ]
+      },
+      "sources": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "review",
+      "type": "comparison",
+      "role": "evidence",
+      "eyebrow": "Review cycle",
+      "title": "Four fewer days in review.",
+      "unit": "days",
+      "before": 10,
+      "after": 6,
+      "before_label": "October",
+      "after_label": "November",
+      "before_period": "Median \u00b7 same 25 teams",
+      "after_period": "Median \u00b7 same 25 teams",
+      "details": {
+        "mode": "focus",
+        "anchor": "10 \u2192 6 days \u00b7 median",
+        "title": "What changed in the workflow?",
+        "body": "Review moved into the draft workspace. Feedback and ownership stayed with the work. The observed median fell by four days; this comparison alone does not establish causation.",
+        "items": [
+          {
+            "label": "Scope",
+            "text": "Same 25-team pilot in October and November. Compare completed review cycles."
+          },
+          {
+            "label": "Next check",
+            "text": "Track reopened feedback alongside cycle time before calling the improvement durable."
+          }
+        ]
+      },
+      "sources": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "adoption",
+      "type": "metric",
+      "role": "evidence",
+      "eyebrow": "Pilot reach",
+      "title": "One more team is active.",
+      "value": "84%",
+      "label": "21 of 25 pilot teams",
+      "context": "October: 20 of 25 (80%). Up 4 percentage points.",
+      "details": {
+        "mode": "focus",
+        "anchor": "21 / 25 active teams",
+        "title": "Where is adoption strongest?",
+        "body": "The pilot cohort is unchanged. Active means at least one completed shared review in the reporting month.",
+        "items": [
+          {
+            "label": "Product teams",
+            "value": "12 / 14",
+            "text": "Two teams have not completed a shared review."
+          },
+          {
+            "label": "Platform teams",
+            "value": "9 / 11",
+            "text": "Two teams have not completed a shared review."
+          },
+          {
+            "label": "Next action",
+            "text": "Interview the four inactive teams before expansion. This is pilot adoption, not company-wide usage."
+          }
+        ]
+      },
+      "sources": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "workflow",
+      "type": "workflow",
+      "role": "context",
+      "eyebrow": "What changed",
+      "title": "Keep the context with the work.",
+      "before": [
+        "Draft",
+        "Email review",
+        "Manual handoff",
+        "Publish"
+      ],
+      "after": [
+        "Draft",
+        "Shared review",
+        "Publish"
+      ],
+      "outcome": "The handoff disappears. Ownership remains explicit.",
+      "sources": [
+        "pilot"
+      ]
+    },
+    {
+      "id": "next",
+      "type": "tasks",
+      "role": "action",
+      "eyebrow": "Next moves",
+      "title": "Make the next step deliberate.",
+      "items": [
+        {
+          "label": "Approve retention proposal \u00b7 Platform \u00b7 05 Dec",
+          "status": "active"
+        },
+        {
+          "label": "Interview four inactive teams \u00b7 Product \u00b7 07 Dec",
+          "status": "planned"
+        },
+        {
+          "label": "Sequence rollout after approval \u00b7 Product \u00b7 08 Dec",
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "pilot"
+      ]
+    }
+  ]
+}

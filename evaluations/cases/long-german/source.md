@@ -1,0 +1,1 @@
+November 2026. Die Berechtigungsverwaltung wurde veröffentlicht. Die mandantenübergreifende Berechtigungsüberprüfung bleibt in Arbeit. Verantwortlich: Plattformteam. Nächster Schritt: Freigabe durch die Informationssicherheitsbeauftragte am 5. Dezember. Es gibt keine belastbaren Prozentangaben. Zielgruppe: Projektleitung; Entscheidung: Freigabe für den nächsten Pilotkunden.

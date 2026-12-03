@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "name": "blueprint",
   "label": "Blueprint",
   "background": "#091b2d",

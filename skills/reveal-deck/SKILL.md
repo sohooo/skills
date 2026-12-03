@@ -11,7 +11,7 @@ Produce a portable, editable HTML deck using this skill's vendored reveal.js run
 
 1. Read the supplied content and identify its audience, purpose, duration and important evidence. Infer reasonable defaults where possible. Preserve factual meaning, sources, units and uncertainty; do not invent metrics to fill layouts.
 2. Storyboard before writing slide markup: one dominant idea per slide, an appropriate composition, and any objects shared with adjacent slides. Put supporting detail into speaker notes. Respect a requested review checkpoint; otherwise proceed through generation and review.
-3. Read [authoring.md](references/authoring.md) for the markup, motion and offline constraints. Read [themes.md](references/themes.md) when choosing or extending a theme. Inspect `examples/signal-demo/index.html` for working scene patterns, not as mandatory wording or structure.
+3. Read [art-direction.md](references/art-direction.md) for theme composition, narrative motion and the concise flagship. Read [authoring.md](references/authoring.md) for the markup, motion and offline constraints. Read [themes.md](references/themes.md) when choosing or extending a theme. Start with `examples/flagship-slides.html` for a six-slide story; use `examples/signal-demo/index.html` as a component catalog, not a mandatory narrative.
 4. Generate a new deck with the helper below, then author its `index.html` and `deck.css`. For an existing deck, inspect it first and edit in place without overwriting custom content or replacing its theme unnecessarily.
 5. Run the validator and review every slide in a browser, including intermediate reveals and backward navigation. Check text fit, contrast, visual rhythm and object continuity. Correct observed issues. See the verification checklist in authoring.md; clearly distinguish static checks from browser tests actually performed.
 6. Deliver the whole output directory (or a ZIP of it), a link to its `index.html`, and a compact visual preview when available. Explain how to open it and disclose any unverified behavior. Never deliver just the HTML when it depends on sibling assets.
@@ -52,3 +52,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory ./presentation
 - Keep long detail in notes; avoid shrinking text to squeeze prose into a fixed layout. Allow necessary evidence to take multiple slides.
 - Follow the chosen theme while varying composition. Signal's visual guidance is in themes.md; other themes may establish different rules.
 - Offline viewing and offline generation of an already-authored deck require no downloads. The agent/model itself and optional QA tools are environment prerequisites, not bundled applications.
+
+## Quality and brand reference
+
+Read [quality.md](references/quality.md) for browser preflight, revision safeguards, versioned contracts and delivery bundles. Inspect the selected theme’s self-contained `assets/brand/<theme>.html` for typography, palette, major components and interaction specimens before creating a new visual direction. These sheets are visual references, not mandatory report layouts.

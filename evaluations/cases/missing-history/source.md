@@ -1,0 +1,1 @@
+November 2026: 21 of 25 pilot teams completed at least one shared review. October: 20 of the same 25 teams. September telemetry is missing. No earlier history and no target exist. Interviews with the four inactive teams are planned. This is pilot adoption, not company-wide usage.

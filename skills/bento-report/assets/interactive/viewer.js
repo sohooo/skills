@@ -15,8 +15,14 @@
     endLabel.hidden = more;
     if (!more && document.activeElement === moreButton) closeButton.focus({preventScroll:true});
   }
+  function visibleTrigger() {
+    if (trigger.getBoundingClientRect().width) return trigger;
+    // A resize can switch between canvas and reading mode while details are open.
+    return Array.from(document.querySelectorAll('.detail-trigger')).find(button =>
+      button.dataset.detail === trigger.dataset.detail && button.getBoundingClientRect().width) || trigger;
+  }
   function origin() {
-    const from = trigger.getBoundingClientRect(), to = modal.getBoundingClientRect();
+    const from = visibleTrigger().getBoundingClientRect(), to = modal.getBoundingClientRect();
     return `translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`;
   }
   function open(button) {
@@ -56,7 +62,7 @@
     stopAnimations();
     document.body.style.overflow = previousOverflow;
     trigger.setAttribute('aria-expanded','false');
-    trigger.focus({preventScroll:true});
+    visibleTrigger().focus({preventScroll:true});
     closing = false;
   }
   document.querySelectorAll('.detail-trigger').forEach(button => button.addEventListener('click', () => open(button)));

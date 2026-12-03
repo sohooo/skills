@@ -1,0 +1,1 @@
+Week ending 2026-11-27. Audience: delivery team. Search export shipped. SSO testing remains blocked by a staging account; owner Platform, next action request access Monday. No effort counts, percentages, targets or adoption measurements are available. The team needs to know what moved and who acts next.

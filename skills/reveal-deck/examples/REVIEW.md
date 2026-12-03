@@ -35,3 +35,17 @@ Browser checks visited every month in reverse and verified the exact month-end d
 All ten slides across the two five-slide demos were inspected at 1280 × 720, including typography, connected diagrams/code, count-up metrics and completed year timelines. Screenshots are in `paired-previews/`. Generated decks pass resource validation after relocation and include their own themes, runtime and fonts.
 
 The collection now has 39 passing Python tests, including matching palette tokens, text contrast of at least 4.5:1 on themed tile surfaces, and theme portability. Existing JavaScript motion and detail-view checks pass. Skill validators pass. Browser review used localhost; direct-file viewing, network-disabled mode, physical printing and OS reduced-motion settings were not separately exercised for these themes.
+
+
+## Editorial and authoring refinement (2026-11-29)
+
+The six-slide flagship is maintained as one narrative source with Folio and Blueprint composition overrides. All twelve rendered slides were visually inspected at 1280 × 720. The connected workflow preserves objects, the primary result alone counts up, and the closing gives an owner and date. Shared CSS was extracted and the existing component catalogs now bundle it locally. The Signal catalog retains its 22 slides and monthly atlas examples.
+
+All 46 Python tests pass, including content-aware placement, preserved explicit grids, all component fixtures across four themes, font-width differences, escaped reading/detail content, safe report replacement, and preservation of deck customization/title/theme during regeneration. JavaScript motion and detail-view checks pass, including focus restoration when resizing switches the visible report view. Both skill validators pass. New and existing deck resource validators pass. Direct-file browsing, network-disabled mode, physical printing and OS reduced-motion changes were not exercised in this revision. Print and reduced-motion rules were reviewed in source and applicable runtime paths checked deterministically.
+
+
+## Reliability and brand identity review (2026-12-03)
+
+All 52 Python tests and the three JavaScript suites pass. Shared quality tools and generated brand sheets match their canonical sources. Four identity sheets have saved visual previews; the final review confirmed the Orchard components and corrected dark text on Blueprint's cyan metric tile.
+
+Browser preflight visited all six Folio flagship deck states with no findings. The Folio report returned eight small-caption warnings at a 1280 px viewport, so its QA record remains `review-needed`. A deliberately clipped heading correctly produced an error. Artifact-bound delivery packages were generated for both examples. These checks do not certify factual correctness, physical print output, direct-file browsing, network-disabled operation or OS reduced-motion behavior. The evaluation harness is ready for independent runs; no live-agent benchmark result is claimed.

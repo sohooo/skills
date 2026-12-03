@@ -47,3 +47,17 @@ All 36 Python tests and the new dependency-free JavaScript viewer regression che
 The quarterly SVGs and adoption detail views were inspected in both themes. Embedded fonts loaded and measured SVG text widths stayed within planned boxes. Full-page report and detail previews are saved beside the examples. Both themes render all four component fixtures and self-contained interactive HTML.
 
 The collection now has 39 passing Python tests, including matching palette tokens, text contrast of at least 4.5:1 on themed tile surfaces, and theme portability. Existing JavaScript motion and detail-view checks pass. Skill validators pass. Browser review used localhost; direct-file viewing, network-disabled mode, physical printing and OS reduced-motion settings were not separately exercised for these themes.
+
+
+## Editorial and authoring refinement (2026-11-29)
+
+The five-tile flagship was reviewed in Folio and Blueprint. Roles distinguish the decision from evidence, context and actions. The focused adoption panel exposes a cohort breakdown instead of duplicating the chart. The Folio mobile reading view and its decision panel were inspected at 390 × 844; the browser viewport was restored afterward. Blueprint desktop reading mode was exercised with both the label and keyboard Space. Fonts loaded, and the final Folio report had no page-level horizontal overflow. Screenshots are stored beside the examples.
+
+All 46 Python tests pass, including content-aware placement, preserved explicit grids, all component fixtures across four themes, font-width differences, escaped reading/detail content, safe report replacement, and preservation of deck customization/title/theme during regeneration. JavaScript motion and detail-view checks pass, including focus restoration when resizing switches the visible report view. Both skill validators pass. New and existing deck resource validators pass. Direct-file browsing, network-disabled mode, physical printing and OS reduced-motion changes were not exercised in this revision. Print and reduced-motion rules were reviewed in source and applicable runtime paths checked deterministically.
+
+
+## Reliability and brand identity review (2026-12-03)
+
+All 52 Python tests and the three JavaScript suites pass. Shared quality tools and generated brand sheets match their canonical sources. Four identity sheets have saved visual previews; the final review confirmed the Orchard components and corrected dark text on Blueprint's cyan metric tile.
+
+Browser preflight visited all six Folio flagship deck states with no findings. The Folio report returned eight small-caption warnings at a 1280 px viewport, so its QA record remains `review-needed`. A deliberately clipped heading correctly produced an error. Artifact-bound delivery packages were generated for both examples. These checks do not certify factual correctness, physical print output, direct-file browsing, network-disabled operation or OS reduced-motion behavior. The evaluation harness is ready for independent runs; no live-agent benchmark result is claimed.

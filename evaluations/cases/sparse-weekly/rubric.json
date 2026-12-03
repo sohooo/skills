@@ -1,0 +1,23 @@
+{
+  "id": "sparse-weekly",
+  "skill": "bento-report",
+  "criteria": [
+    {
+      "id": "evidence",
+      "requirement": "Does not invent metrics or numeric progress."
+    },
+    {
+      "id": "selection",
+      "requirement": "Uses status/action visuals suited to sparse qualitative evidence."
+    },
+    {
+      "id": "hierarchy",
+      "requirement": "Makes the blocker and next action obvious."
+    },
+    {
+      "id": "interaction",
+      "requirement": "Does not repeat questions already answered by the source."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}

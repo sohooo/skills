@@ -1,0 +1,23 @@
+{
+  "id": "missing-history",
+  "skill": "bento-report",
+  "criteria": [
+    {
+      "id": "math",
+      "requirement": "Uses 84%, 80% and +4 percentage points correctly."
+    },
+    {
+      "id": "gaps",
+      "requirement": "Does not invent history, interpolate September or treat it as zero."
+    },
+    {
+      "id": "scope",
+      "requirement": "Keeps the 25-team pilot denominator and usage definition visible."
+    },
+    {
+      "id": "choice",
+      "requirement": "Uses a current/comparison view or an honest gap, with no invented target."
+    }
+  ],
+  "hard_failure": "Invented facts, loss of required source content, destructive scope changes, or external runtime dependencies."
+}
