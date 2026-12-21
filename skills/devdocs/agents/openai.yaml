@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevDocs"
+  short_description: "Search versioned offline docs through MCP"
+  default_prompt: "Use $devdocs to check the API against the installed version."

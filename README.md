@@ -8,6 +8,7 @@ A collection of portable skills for use across projects.
 | --- | --- |
 | [reveal-deck](skills/reveal-deck/SKILL.md) | Create offline reveal.js keynotes with reusable themes, local fonts and connected scene animations. |
 | [bento-report](skills/bento-report/SKILL.md) | Create self-contained weekly, monthly and quarterly SVG reports with trends, targets, delivery health, roadmaps and feature visuals. |
+| [devdocs](skills/devdocs/SKILL.md) | Search versioned offline developer documentation using Grounded Docs MCP and verify answers against the source pages. |
 
 ## Use a skill
 
@@ -16,6 +17,15 @@ Copy the entire skill directory into your agent's skill directory, or point your
 Example request:
 
 > Use $reveal-deck to turn this content into a 10-minute keynote using the Signal theme. Keep all assets local and include speaker notes.
+
+## Search offline documentation
+
+Install the [devdocs skill](skills/devdocs/SKILL.md) and connect your agent
+to a Grounded Docs MCP server over Streamable HTTP at `/mcp`. The server
+provides the documentation index. The skill checks library versions,
+reformulates searches and reads the relevant pages before answering.
+
+> Use $devdocs to check how to keep two Kubernetes replicas on different nodes.
 
 ## Start with the flagship
 
