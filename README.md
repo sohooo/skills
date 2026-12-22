@@ -23,7 +23,11 @@ Example request:
 Install the [devdocs skill](skills/devdocs/SKILL.md) and connect your agent
 to a Grounded Docs MCP server over Streamable HTTP at `/mcp`. The server
 provides the documentation index. The skill checks library versions,
-reformulates searches and reads the relevant pages before answering.
+guides the agent to the owning library and asks it to read the relevant
+page before answering. Use `find_version` to confirm availability. For
+German requests, try short English terms or exact API names. When results
+repeat, inspect the first five distinct URLs from 15 hits. A documentation
+example cannot establish the current state of a running system.
 
 > Use $devdocs to check how to keep two Kubernetes replicas on different nodes.
 
